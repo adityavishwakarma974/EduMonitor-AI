@@ -1,15 +1,15 @@
 /* EduMonitor AI · dark analytics design system */
 :root {
-  --bg:#08090c;
-  --sidebar:#101216;
-  --panel:#16191f;
-  --panel-raised:#20232a;
-  --border:#30343e;
-  --border-bright:#484e5b;
-  --ink:#f2f4f8;
-  --muted:#b6becb;
-  --cyan:#b6c2d9;
-  --blue:#8798bd;
+  --bg:#050609;
+  --sidebar:#0e1117;
+  --panel:#191d25;
+  --panel-raised:#262b35;
+  --border:#414a59;
+  --border-bright:#5a6577;
+  --ink:#ffffff;
+  --muted:#cbd3e0;
+  --cyan:#c2d0ef;
+  --blue:#9aafe0;
   --radius:17px;
   --shadow:0 10px 28px rgba(0,0,0,.23);
 }
@@ -19,7 +19,7 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
   font-family:Inter, "Segoe UI", Arial, sans-serif;
 }
 .stApp { color-scheme:dark; }
-[data-testid="stHeader"] { background:rgba(8,9,12,.96); }
+[data-testid="stHeader"] { background:rgba(5,6,9,.96); }
 .block-container {
   max-width:1560px; padding:4.5rem clamp(1.15rem,3vw,3rem) 3.5rem;
 }
@@ -59,19 +59,19 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 }
 [data-testid="stSidebar"] [role="radiogroup"] label:hover { background:#242831; }
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-  background:linear-gradient(100deg,#292e39,#282d38);
-  border-color:#535c6c; box-shadow:inset 3px 0 0 var(--cyan);
+  background:linear-gradient(100deg,#303b50,#272e3b);
+  border-color:#647692; box-shadow:inset 3px 0 0 var(--cyan);
 }
 [data-baseweb="select"] > div, [data-baseweb="input"] > div,
 [data-baseweb="textarea"] > div {
-  background:#22252c !important; border-color:#3e4450 !important; color:var(--ink) !important;
+  background:#242a35 !important; border-color:#566276 !important; color:var(--ink) !important;
 }
-[data-baseweb="popover"] [role="listbox"] { background:#22252c !important; }
+[data-baseweb="popover"] [role="listbox"] { background:#242a35 !important; }
 [data-baseweb="popover"] [role="listbox"] * { color:var(--ink) !important; }
 :focus-visible { outline:2px solid var(--cyan) !important; outline-offset:2px; }
 [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button,
 [data-testid="stDownloadButton"] button {
-  border:1px solid #414753; border-radius:10px; background:#232730; color:var(--ink);
+  border:1px solid #566276; border-radius:10px; background:#262e3b; color:var(--ink);
   transition:background .18s ease,border-color .18s ease;
 }
 [data-testid="stButton"] button:hover, [data-testid="stFormSubmitButton"] button:hover,
@@ -88,8 +88,8 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 .sg-workspace-page { color:var(--ink); font-weight:650; }
 .sg-data-label {
   display:inline-flex; align-items:center; gap:7px; padding:5px 10px;
-  border:1px solid #373d49; border-radius:20px; background:#252a34;
-  color:#d2d8e2; font-size:11px; white-space:nowrap;
+  border:1px solid #373d49; border-radius:20px; background:#293240;
+  color:#e0e6f0; font-size:11px; white-space:nowrap;
 }
 .sg-data-label i { width:7px; height:7px; border-radius:50%; background:var(--cyan); }
 
@@ -118,7 +118,7 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 .sg-overview-copy { min-width:0; }
 .sg-overview-tag, .sg-eyebrow {
   display:inline-flex; align-items:center; gap:7px; padding:5px 9px;
-  border:1px solid #414754; border-radius:6px; background:#252a34;
+  border:1px solid #414754; border-radius:6px; background:#293240;
   color:#c4cedd !important; font-size:10px; font-weight:750; letter-spacing:.13em; text-transform:uppercase;
 }
 .sg-overview-tag::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--cyan); }
@@ -127,13 +127,13 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
   line-height:1.12; letter-spacing:-.05em; margin:12px 0 5px !important; padding:0 !important;
 }
 .sg-overview p, .sg-hero p {
-  color:#c7cdd7 !important; font-size:15px; line-height:1.6; margin:0 !important;
+  color:#d4dce9 !important; font-size:15px; line-height:1.6; margin:0 !important;
 }
 .sg-hero { padding:24px 28px; margin:2px 0 8px; }
 .sg-hero p { margin-top:6px !important; }
 .sg-overview-visual {
-  flex:none; padding:11px 15px; background:rgba(12,14,18,.80);
-  border:1px solid #414753; border-radius:14px;
+  flex:none; padding:11px 15px; background:#10141c;
+  border:1px solid #596577; border-radius:14px;
 }
 .sg-risk-panel-title { color:var(--muted); font-size:10px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; margin-bottom:5px; }
 .sg-risk-panel-body { display:flex; align-items:center; gap:15px; }
@@ -247,19 +247,31 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 
 /* Royal black and graphite finish */
 .sg-overview, .sg-hero {
-  border-color:#414651;
+  border-color:#566276;
   background:
     radial-gradient(ellipse at 92% 0%,rgba(152,162,186,.16),transparent 45%),
-    linear-gradient(115deg,#101217 0%,#20232a 55%,#30343e 100%);
+    linear-gradient(115deg,#11151c 0%,#272d38 55%,#353d4b 100%);
 }
 .sg-overview::after { background:linear-gradient(90deg,#aebbd2,#79869f 65%,transparent); }
 .sg-card {
   background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 63%),
-    linear-gradient(145deg,#22252c,#17191f);
-  border-color:#414651;
+    linear-gradient(145deg,#292f3a,#1d222c);
+  border-color:#566276;
 }
 .sg-icon { background:var(--tint); }
 .sg-queue, .sg-plan, [data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {
-  background:#16181e; border-color:#393e48;
+  background:#191d25; border-color:#465163;
 }
 .sg-section::before { background:#aab6cb; }
+
+/* High contrast for labels, controls and panel separation. */
+.sg-card-label, .sg-card-note, .sg-queue-meta, .sg-ring-sub,
+.sg-risk-panel-title, .sg-workspace-label { color:#cbd3e0 !important; }
+.sg-card-value, .sg-queue-name, .sg-workspace-page { color:#ffffff !important; }
+.sg-card::before { height:3px; opacity:1; }
+.sg-card:hover { border-color:#8fa5d0; }
+.sg-overview-tag, .sg-eyebrow { border-color:#59677c; color:#e0e8f6 !important; }
+.sg-section::before { background:#b7c9ee; }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+  background:#303b50; border-color:#647692; box-shadow:inset 3px 0 0 #c2d0ef;
+}

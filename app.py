@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 DB = ROOT / "database" / "studentguard.sqlite"
 MODEL = ROOT / "models" / "bundle.joblib"
 RISK_COLORS = {"High": "#ff7085", "Medium": "#f5b84b", "Low": "#49d6ad"}
-PALETTE = ["#aebbd2", "#8899be", "#c5cad5", "#9e91bd"]
+PALETTE = ["#c3d0ea", "#9fb3df", "#d6dce8", "#b5a6db"]
 px.defaults.color_discrete_sequence = PALETTE
 
 st.set_page_config(page_title="EduMonitor AI", page_icon="🎓", layout="wide")
@@ -30,9 +30,9 @@ ICONS = {
     "default": '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>',
 }
 STYLES = {
-    "students": ("#a3b2d0", "#303746"), "risk": ("#ff7085", "#462832"),
-    "attendance": ("#b3becf", "#303540"), "marks": ("#a99dc6", "#363141"),
-    "default": ("#b3becf", "#303540"),
+    "students": ("#b8c9ed", "#303746"), "risk": ("#ff7085", "#462832"),
+    "attendance": ("#cad4e4", "#303540"), "marks": ("#a99dc6", "#363141"),
+    "default": ("#cad4e4", "#303540"),
 }
 
 def header(title, subtitle):
@@ -83,7 +83,7 @@ def overview_hero(view):
         '</div><div class="sg-overview-visual"><div class="sg-risk-panel-title">Risk distribution</div>'
         '<div class="sg-risk-panel-body">'
         '<svg class="sg-ring" viewBox="0 0 96 96" role="img" aria-label="Risk distribution">'
-        '<circle cx="48" cy="48" r="38" fill="none" stroke="#353944" stroke-width="8"/>'
+        '<circle cx="48" cy="48" r="38" fill="none" stroke="#3d485a" stroke-width="8"/>'
         + "".join(arcs) +
         f'<text x="48" y="47" text-anchor="middle" class="sg-ring-text">{high_share:.0%}</text>'
         '<text x="48" y="59" text-anchor="middle" class="sg-ring-sub">HIGH RISK</text></svg>'
@@ -135,17 +135,17 @@ def card_row(items):
 
 def render_chart(fig, **kwargs):
     fig.update_layout(
-        template="plotly_dark", paper_bgcolor="#16181e", plot_bgcolor="#16181e",
-        font=dict(family="Segoe UI, Arial, sans-serif", color="#f2f4f8", size=13),
-        title=dict(font=dict(color="#f2f4f8", size=18), x=.04, xanchor="left", y=.96),
-        legend=dict(font=dict(color="#c8ced8"), bgcolor="#16181e"),
-        hoverlabel=dict(bgcolor="#292d36", font_color="#f2f4f8"),
+        template="plotly_dark", paper_bgcolor="#191d25", plot_bgcolor="#191d25",
+        font=dict(family="Segoe UI, Arial, sans-serif", color="#ffffff", size=13),
+        title=dict(font=dict(color="#ffffff", size=18), x=.04, xanchor="left", y=.96),
+        legend=dict(font=dict(color="#c8ced8"), bgcolor="#191d25"),
+        hoverlabel=dict(bgcolor="#303a4a", font_color="#ffffff"),
         margin=dict(l=24, r=24, t=60, b=40),
     )
-    fig.update_xaxes(gridcolor="#353944", linecolor="#484f5d",
-                     tickfont=dict(color="#bbc3d1"), title_font=dict(color="#dce0e7"), automargin=True)
-    fig.update_yaxes(gridcolor="#353944", linecolor="#484f5d",
-                     tickfont=dict(color="#bbc3d1"), title_font=dict(color="#dce0e7"), automargin=True)
+    fig.update_xaxes(gridcolor="#3d485a", linecolor="#5d6b80",
+                     tickfont=dict(color="#d2dced"), title_font=dict(color="#edf3fc"), automargin=True)
+    fig.update_yaxes(gridcolor="#3d485a", linecolor="#5d6b80",
+                     tickfont=dict(color="#d2dced"), title_font=dict(color="#edf3fc"), automargin=True)
     st.plotly_chart(fig, theme=None, config={"displaylogo": False, "responsive": True}, **kwargs)
 
 def tables():
