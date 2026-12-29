@@ -14,24 +14,26 @@ from monitoring import service as monitoring
 ROOT = Path(__file__).resolve().parent
 DB = ROOT / "database" / "studentguard.sqlite"
 MODEL = ROOT / "models" / "bundle.joblib"
-RISK_COLORS = {"High": "#b4233c", "Medium": "#995b00", "Low": "#147d64"}
-PALETTE = ["#087f8c", "#7054c4", "#3867d6", "#d17b25"]
+RISK_COLORS = {"High": "#ff7085", "Medium": "#f5b84b", "Low": "#49d6ad"}
+PALETTE = ["#48d6c5", "#a78bfa", "#70a5ff", "#f5b84b"]
 px.defaults.color_discrete_sequence = PALETTE
 
 st.set_page_config(page_title="EduMonitor AI", page_icon="🎓", layout="wide")
 st.markdown("""
 <style>
 :root {
-  --ink:#162b43; --muted:#50657b; --paper:#f2f6fa; --line:#d8e3ed;
-  --teal:#087f8c; --violet:#7054c4; --blue:#3867d6; --navy:#10263e;
+  --ink:#edf1f7; --muted:#aab4c5; --paper:#101216; --line:#303641;
+  --teal:#48d6c5; --violet:#a78bfa; --blue:#70a5ff; --navy:#181b22;
 }
 .stApp, [data-testid="stAppViewContainer"] { background:var(--paper); color:var(--ink); }
+.stApp { color-scheme:dark; }
+[data-testid="stHeader"] { background:#101216; }
 .block-container { max-width:1500px; padding-top:2rem; padding-bottom:3rem; }
 [data-testid="stMarkdownContainer"] p, [data-testid="stCaptionContainer"],
 [data-testid="stAppViewContainer"] h1, [data-testid="stAppViewContainer"] h2,
 [data-testid="stAppViewContainer"] h3 { color:var(--ink); }
 [data-testid="stSidebar"], [data-testid="stSidebarContent"] {
-  background:linear-gradient(165deg,#10263e 0%,#17334d 65%,#174b53 100%);
+  background:linear-gradient(165deg,#171a20 0%,#1c2029 70%,#18282b 100%);
 }
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"],
@@ -41,11 +43,12 @@ st.markdown("""
   padding:9px 12px; border:1px solid transparent; border-radius:10px;
 }
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-  background:#23566a; border-color:#4b8293; font-weight:700;
+  background:#233b3e; border-color:#397d78; font-weight:700;
 }
-[data-testid="stSidebar"] [data-baseweb="select"] > div { background:#fff !important; border-color:#9eb4c8 !important; }
+[data-testid="stSidebar"] [data-baseweb="select"] > div { background:#242933 !important; border-color:#414a59 !important; }
 [data-testid="stSidebar"] [data-baseweb="select"] *,
-[data-baseweb="popover"] [role="listbox"] * { color:var(--ink) !important; }
+[data-baseweb="popover"] [role="listbox"] * { color:#edf1f7 !important; }
+[data-baseweb="popover"] [role="listbox"] { background:#242933 !important; }
 .sg-brand { display:flex; align-items:center; gap:12px; margin:4px 0 24px; }
 .sg-mark {
   display:grid; place-items:center; width:44px; height:44px; flex:none;
@@ -57,7 +60,7 @@ st.markdown("""
 .sg-hero {
   position:relative; overflow:hidden; isolation:isolate; padding:29px 32px;
   border-radius:20px; margin:0 0 15px;
-  background:linear-gradient(115deg,#10263e 0%,#174b62 57%,#276f77 100%);
+  background:linear-gradient(115deg,#1b202a 0%,#20323a 60%,#24433f 100%); border:1px solid #34434b;
   box-shadow:0 8px 24px rgba(16,38,62,.14);
 }
 .sg-hero::after, .sg-hero::before {
@@ -71,8 +74,8 @@ st.markdown("""
 .sg-hero h1 { color:#fff !important; font-size:clamp(26px,3vw,39px); line-height:1.15; margin:0 !important; letter-spacing:-.035em; }
 .sg-hero p { color:#e0f1f4 !important; font-size:16px; margin:8px 0 0 !important; max-width:75%; }
 .sg-card {
-  min-height:132px; border:1px solid var(--line); background:#fff; border-radius:16px;
-  padding:16px 17px 14px; box-shadow:0 3px 10px rgba(22,43,67,.055);
+  min-height:132px; border:1px solid var(--line); background:#1b1f27; border-radius:16px;
+  padding:16px 17px 14px; box-shadow:0 4px 14px rgba(0,0,0,.22);
   border-top:3px solid var(--accent); margin-bottom:4px;
 }
 .sg-card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
@@ -83,10 +86,10 @@ st.markdown("""
 .sg-card-note { color:var(--muted) !important; font-size:12px; margin-top:5px; }
 .sg-section { display:flex; align-items:center; gap:10px; margin:17px 0 9px; color:var(--ink); font-size:20px; font-weight:700; letter-spacing:-.025em; }
 .sg-section::before { content:""; width:4px; height:21px; border-radius:4px; background:var(--teal); }
-.sg-plan { background:#fff; border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:12px; padding:14px 18px; margin:4px 0 10px; }
+.sg-plan { background:#1b1f27; border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:12px; padding:14px 18px; margin:4px 0 10px; }
 .sg-plan strong { color:var(--ink) !important; font-size:16px; }
 .sg-plan p { color:var(--muted) !important; margin:5px 0 0 !important; }
-[data-testid="stPlotlyChart"] { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:white; box-shadow:0 3px 10px rgba(22,43,67,.045); }
+[data-testid="stPlotlyChart"] { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#1b1f27; box-shadow:0 4px 14px rgba(0,0,0,.2); }
 [data-testid="stDataFrame"] { border:1px solid var(--line); border-radius:12px; overflow:hidden; }
 @media (max-width:700px) {
   .block-container { padding-left:1rem; padding-right:1rem; }
@@ -104,9 +107,9 @@ ICONS = {
     "default": '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>',
 }
 STYLES = {
-    "students": ("#3867d6", "#e7efff"), "risk": ("#b4233c", "#fde8ed"),
-    "attendance": ("#087f8c", "#dff5f2"), "marks": ("#7054c4", "#eee9ff"),
-    "default": ("#087f8c", "#dff5f2"),
+    "students": ("#70a5ff", "#24344f"), "risk": ("#ff7085", "#462832"),
+    "attendance": ("#48d6c5", "#1e3d3d"), "marks": ("#a78bfa", "#342b4a"),
+    "default": ("#48d6c5", "#1e3d3d"),
 }
 
 def header(title, subtitle):
@@ -135,17 +138,17 @@ def card_row(items):
 
 def render_chart(fig, **kwargs):
     fig.update_layout(
-        template="plotly_white", paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
-        font=dict(family="Arial, sans-serif", color="#162b43", size=13),
-        title_font=dict(color="#162b43", size=19),
-        legend=dict(font=dict(color="#344d65"), bgcolor="#ffffff"),
-        hoverlabel=dict(bgcolor="#ffffff", font_color="#162b43"),
+        template="plotly_dark", paper_bgcolor="#1b1f27", plot_bgcolor="#1b1f27",
+        font=dict(family="Arial, sans-serif", color="#edf1f7", size=13),
+        title_font=dict(color="#edf1f7", size=19),
+        legend=dict(font=dict(color="#c4ccda"), bgcolor="#1b1f27"),
+        hoverlabel=dict(bgcolor="#242933", font_color="#edf1f7"),
         margin=dict(l=24, r=24, t=60, b=40),
     )
-    fig.update_xaxes(gridcolor="#e4ebf2", linecolor="#c5d2df",
-                     tickfont=dict(color="#50657b"), title_font=dict(color="#344d65"), automargin=True)
-    fig.update_yaxes(gridcolor="#e4ebf2", linecolor="#c5d2df",
-                     tickfont=dict(color="#50657b"), title_font=dict(color="#344d65"), automargin=True)
+    fig.update_xaxes(gridcolor="#303641", linecolor="#414a59",
+                     tickfont=dict(color="#aab4c5"), title_font=dict(color="#c4ccda"), automargin=True)
+    fig.update_yaxes(gridcolor="#303641", linecolor="#414a59",
+                     tickfont=dict(color="#aab4c5"), title_font=dict(color="#c4ccda"), automargin=True)
     st.plotly_chart(fig, theme=None, **kwargs)
 
 def tables():
@@ -343,7 +346,7 @@ else:
                 for r in top.itertuples()))
         render_chart(px.bar(e, x="High_Risk_Impact", y="Feature", orientation="h",
                             color="High_Risk_Impact", color_continuous_midpoint=0,
-                            color_continuous_scale=["#147d64","#e4ebf2","#b4233c"],
+                            color_continuous_scale=["#49d6ad","#303641","#ff7085"],
                             title="Feature impact on high-risk probability"), width="stretch")
         render_chart(px.bar(e, x="Marks_Impact", y="Feature", orientation="h",
                             title="Feature impact on predicted marks"), width="stretch")
