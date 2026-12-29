@@ -157,16 +157,17 @@ def overview_hero(view):
     high_share = counts[2] / total
     st.markdown(
         '<div class="sg-overview"><div class="sg-overview-copy">'
-        '<div class="sg-overview-tag">Faculty workspace</div>'
+        '<div class="sg-overview-tag">Cohort monitoring</div>'
         '<h1>Dashboard overview</h1>'
         '<p>Academic performance, risk signals and students awaiting attention.</p>'
-        '</div><div class="sg-overview-visual">'
+        '</div><div class="sg-overview-visual"><div class="sg-risk-panel-title">Risk distribution</div>'
+        '<div class="sg-risk-panel-body">'
         '<svg class="sg-ring" viewBox="0 0 96 96" role="img" aria-label="Risk distribution">'
         '<circle cx="48" cy="48" r="38" fill="none" stroke="#242a33" stroke-width="8"/>'
         + "".join(arcs) +
         f'<text x="48" y="47" text-anchor="middle" class="sg-ring-text">{high_share:.0%}</text>'
         '<text x="48" y="59" text-anchor="middle" class="sg-ring-sub">HIGH RISK</text></svg>'
-        f'<div class="sg-ring-legend">{legend}</div></div></div>', unsafe_allow_html=True)
+        f'<div class="sg-ring-legend">{legend}</div></div></div></div>', unsafe_allow_html=True)
 
 
 def attention_queue(view):
@@ -214,10 +215,10 @@ def card_row(items):
 
 def render_chart(fig, **kwargs):
     fig.update_layout(
-        template="plotly_dark", paper_bgcolor="#121722", plot_bgcolor="#121722",
+        template="plotly_dark", paper_bgcolor="#141c28", plot_bgcolor="#141c28",
         font=dict(family="Arial, sans-serif", color="#edf1f7", size=13),
-        title_font=dict(color="#edf1f7", size=19),
-        legend=dict(font=dict(color="#c4ccda"), bgcolor="#121722"),
+        title=dict(font=dict(color="#edf1f7", size=18), x=.04, xanchor="left", y=.96),
+        legend=dict(font=dict(color="#c4ccda"), bgcolor="#141c28"),
         hoverlabel=dict(bgcolor="#171b22", font_color="#edf1f7"),
         margin=dict(l=24, r=24, t=60, b=40),
     )
@@ -258,7 +259,9 @@ if not observations.empty:
             summary.loc[summary.Student_ID == obs.Student_ID, feature] = values[feature]
 
 st.sidebar.markdown(
-    '<div class="sg-brand"><span class="sg-mark">EM</span><div>'
+    '<div class="sg-brand"><span class="sg-mark"><svg viewBox="0 0 32 32" aria-hidden="true">'
+    '<path d="M16 3 28 7v9c0 6-5 10-12 13C9 26 4 22 4 16V7z"/>'
+    '<path d="m8 13 8-4 8 4-8 4zM11 15v5c3 3 7 3 10 0v-5"/></svg></span><div>'
     '<div class="sg-brand-name">EduMonitor AI</div>'
     '<div class="sg-brand-sub">Academic analytics</div></div></div>', unsafe_allow_html=True)
 page = st.sidebar.radio("Navigation", ["Overview", "Student profile", "Risk insights",
@@ -266,6 +269,10 @@ page = st.sidebar.radio("Navigation", ["Overview", "Student profile", "Risk insi
                                       "Early warnings", "Model evaluation"])
 st.sidebar.divider()
 st.sidebar.caption("University demo · Synthetic data")
+st.markdown(
+    '<div class="sg-workspace-bar"><div><span class="sg-workspace-label">Faculty analytics</span>'
+    f'<span class="sg-workspace-divider">/</span><span class="sg-workspace-page">{escape(page)}</span></div>'
+    '<span class="sg-data-label"><i></i>Synthetic dataset</span></div>', unsafe_allow_html=True)
 
 if page == "Overview":
     with st.sidebar:
@@ -281,6 +288,7 @@ if page == "Overview":
         st.info("No students match these filters.")
         st.stop()
     overview_hero(view)
+    section("Key indicators")
     department_counts = view.groupby("Department").size().astype(float).tolist()
     department_risk = view.assign(High=(view.Risk == "High").astype(int)).groupby("Department").High.sum().astype(float).tolist()
     department_marks = view.groupby("Department").Predicted_Marks.mean().tolist()
