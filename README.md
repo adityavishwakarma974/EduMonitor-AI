@@ -70,3 +70,9 @@ The Python directories contain executable source files. Edit the corresponding f
 ## Scope and limitations
 
 Power BI Desktop report files are not included. The supplied layouts, data, DAX and visual specifications support manual assembly. Student pages use a separate single-student synthetic extract for demonstration. Authenticated student and teacher access controls have not been implemented or verified. Do not deploy the full student dataset to students or treat the demo extract as an access-control mechanism. Institutional review and a separately implemented access-control solution are required before using real records.
+
+
+## Streamlit website
+
+Run `python -m pip install -r requirements.txt`, then `python -m streamlit run app.py`.
+For Community Cloud, select this repository, branch `main`, and entrypoint `app.py`.

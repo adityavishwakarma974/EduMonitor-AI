@@ -1,0 +1,2 @@
+Student_ID,Student_Name,Course,Department,Semester,Section,Previous_Semester_Percentage,Study_Hours,Attendance_Percentage,Internal_Marks,Assignment_Score,Practical_Marks,Quiz_Average,Final_Exam_Marks,Prediction_ID,Run_Date,Predicted_Marks,Risk,High_Risk_Probability
+SG0002,Synthetic Student 0002,BSc Mathematics,Mathematics,3,B,64.6,2.6,70.0,61.76666666666667,57.03333333333333,58.43333333333334,62.0,51.6,602,2026-12-28T11:13:46.545051+00:00,64.04922353713933,Medium,0.0222933646414688

@@ -1,0 +1,1801 @@
+Student_ID,Subject,Subject_Score
+SG0001,Programming,79.4
+SG0001,Databases,80.5
+SG0001,Networks,83.9
+SG0002,Linear Algebra,63.6
+SG0002,Calculus,55.8
+SG0002,Statistics,60.1
+SG0003,Programming,79.0
+SG0003,Databases,72.9
+SG0003,Networks,80.6
+SG0004,Linear Algebra,59.3
+SG0004,Calculus,59.0
+SG0004,Statistics,65.2
+SG0005,Circuits,90.1
+SG0005,Signals,72.1
+SG0005,Digital Systems,80.5
+SG0006,Linear Algebra,70.2
+SG0006,Calculus,67.8
+SG0006,Statistics,74.9
+SG0007,Linear Algebra,94.2
+SG0007,Calculus,83.9
+SG0007,Statistics,87.3
+SG0008,Programming,77.2
+SG0008,Databases,78.3
+SG0008,Networks,74.1
+SG0009,Linear Algebra,49.6
+SG0009,Calculus,59.3
+SG0009,Statistics,58.5
+SG0010,Programming,52.1
+SG0010,Databases,50.2
+SG0010,Networks,56.9
+SG0011,Programming,97.5
+SG0011,Databases,82.9
+SG0011,Networks,89.2
+SG0012,Programming,80.5
+SG0012,Databases,73.9
+SG0012,Networks,74.4
+SG0013,Programming,64.0
+SG0013,Databases,66.5
+SG0013,Networks,74.8
+SG0014,Circuits,68.9
+SG0014,Signals,83.5
+SG0014,Digital Systems,65.1
+SG0015,Linear Algebra,73.6
+SG0015,Calculus,74.8
+SG0015,Statistics,84.1
+SG0016,Linear Algebra,70.8
+SG0016,Calculus,74.9
+SG0016,Statistics,67.2
+SG0017,Linear Algebra,67.1
+SG0017,Calculus,81.7
+SG0017,Statistics,80.3
+SG0018,Linear Algebra,79.6
+SG0018,Calculus,74.1
+SG0018,Statistics,81.3
+SG0019,Circuits,80.7
+SG0019,Signals,74.7
+SG0019,Digital Systems,77.3
+SG0020,Linear Algebra,65.4
+SG0020,Calculus,67.8
+SG0020,Statistics,72.8
+SG0021,Programming,53.1
+SG0021,Databases,54.6
+SG0021,Networks,43.8
+SG0022,Programming,44.2
+SG0022,Databases,43.4
+SG0022,Networks,39.0
+SG0023,Circuits,73.3
+SG0023,Signals,67.2
+SG0023,Digital Systems,57.5
+SG0024,Linear Algebra,57.0
+SG0024,Calculus,53.2
+SG0024,Statistics,63.1
+SG0025,Circuits,80.0
+SG0025,Signals,82.2
+SG0025,Digital Systems,81.4
+SG0026,Programming,76.7
+SG0026,Databases,86.2
+SG0026,Networks,77.4
+SG0027,Linear Algebra,67.3
+SG0027,Calculus,67.8
+SG0027,Statistics,66.9
+SG0028,Programming,74.0
+SG0028,Databases,78.0
+SG0028,Networks,79.5
+SG0029,Linear Algebra,78.6
+SG0029,Calculus,77.9
+SG0029,Statistics,75.9
+SG0030,Linear Algebra,46.4
+SG0030,Calculus,52.7
+SG0030,Statistics,48.9
+SG0031,Linear Algebra,60.5
+SG0031,Calculus,69.7
+SG0031,Statistics,62.1
+SG0032,Linear Algebra,93.8
+SG0032,Calculus,81.4
+SG0032,Statistics,85.9
+SG0033,Linear Algebra,55.8
+SG0033,Calculus,60.6
+SG0033,Statistics,51.8
+SG0034,Circuits,70.2
+SG0034,Signals,60.3
+SG0034,Digital Systems,74.5
+SG0035,Linear Algebra,65.2
+SG0035,Calculus,77.7
+SG0035,Statistics,73.1
+SG0036,Linear Algebra,67.8
+SG0036,Calculus,57.7
+SG0036,Statistics,66.8
+SG0037,Programming,74.8
+SG0037,Databases,71.5
+SG0037,Networks,68.0
+SG0038,Circuits,60.4
+SG0038,Signals,67.6
+SG0038,Digital Systems,75.1
+SG0039,Programming,60.5
+SG0039,Databases,66.7
+SG0039,Networks,70.3
+SG0040,Linear Algebra,58.3
+SG0040,Calculus,62.2
+SG0040,Statistics,63.2
+SG0041,Circuits,26.8
+SG0041,Signals,36.5
+SG0041,Digital Systems,38.1
+SG0042,Programming,43.8
+SG0042,Databases,43.1
+SG0042,Networks,46.0
+SG0043,Linear Algebra,68.9
+SG0043,Calculus,62.9
+SG0043,Statistics,64.6
+SG0044,Circuits,23.5
+SG0044,Signals,20.6
+SG0044,Digital Systems,30.6
+SG0045,Linear Algebra,65.5
+SG0045,Calculus,61.9
+SG0045,Statistics,58.3
+SG0046,Circuits,77.7
+SG0046,Signals,77.3
+SG0046,Digital Systems,81.1
+SG0047,Linear Algebra,92.8
+SG0047,Calculus,87.5
+SG0047,Statistics,90.8
+SG0048,Circuits,75.5
+SG0048,Signals,60.7
+SG0048,Digital Systems,70.0
+SG0049,Linear Algebra,55.0
+SG0049,Calculus,63.1
+SG0049,Statistics,55.2
+SG0050,Circuits,66.7
+SG0050,Signals,66.0
+SG0050,Digital Systems,63.8
+SG0051,Linear Algebra,60.5
+SG0051,Calculus,68.5
+SG0051,Statistics,60.5
+SG0052,Linear Algebra,53.4
+SG0052,Calculus,55.7
+SG0052,Statistics,53.1
+SG0053,Circuits,59.3
+SG0053,Signals,61.7
+SG0053,Digital Systems,58.1
+SG0054,Circuits,66.1
+SG0054,Signals,69.3
+SG0054,Digital Systems,61.7
+SG0055,Programming,80.0
+SG0055,Databases,77.6
+SG0055,Networks,74.4
+SG0056,Programming,74.2
+SG0056,Databases,64.2
+SG0056,Networks,72.0
+SG0057,Programming,71.2
+SG0057,Databases,77.7
+SG0057,Networks,73.5
+SG0058,Circuits,60.4
+SG0058,Signals,67.0
+SG0058,Digital Systems,61.0
+SG0059,Linear Algebra,60.4
+SG0059,Calculus,64.5
+SG0059,Statistics,63.3
+SG0060,Linear Algebra,55.8
+SG0060,Calculus,65.6
+SG0060,Statistics,63.1
+SG0061,Circuits,79.1
+SG0061,Signals,72.7
+SG0061,Digital Systems,85.3
+SG0062,Programming,64.1
+SG0062,Databases,70.4
+SG0062,Networks,67.0
+SG0063,Linear Algebra,71.5
+SG0063,Calculus,65.6
+SG0063,Statistics,64.0
+SG0064,Linear Algebra,76.0
+SG0064,Calculus,80.7
+SG0064,Statistics,70.8
+SG0065,Circuits,55.0
+SG0065,Signals,59.3
+SG0065,Digital Systems,60.1
+SG0066,Linear Algebra,96.9
+SG0066,Calculus,92.6
+SG0066,Statistics,90.8
+SG0067,Programming,70.0
+SG0067,Databases,70.2
+SG0067,Networks,77.1
+SG0068,Circuits,83.1
+SG0068,Signals,66.1
+SG0068,Digital Systems,76.5
+SG0069,Programming,63.3
+SG0069,Databases,62.1
+SG0069,Networks,64.8
+SG0070,Programming,70.1
+SG0070,Databases,70.5
+SG0070,Networks,73.7
+SG0071,Linear Algebra,96.4
+SG0071,Calculus,97.2
+SG0071,Statistics,99.0
+SG0072,Programming,60.8
+SG0072,Databases,53.0
+SG0072,Networks,54.9
+SG0073,Linear Algebra,52.9
+SG0073,Calculus,62.4
+SG0073,Statistics,47.9
+SG0074,Programming,62.0
+SG0074,Databases,69.7
+SG0074,Networks,64.0
+SG0075,Programming,30.8
+SG0075,Databases,28.1
+SG0075,Networks,31.2
+SG0076,Linear Algebra,74.9
+SG0076,Calculus,64.0
+SG0076,Statistics,83.2
+SG0077,Programming,76.6
+SG0077,Databases,81.9
+SG0077,Networks,85.4
+SG0078,Circuits,86.9
+SG0078,Signals,90.5
+SG0078,Digital Systems,74.2
+SG0079,Circuits,28.6
+SG0079,Signals,27.2
+SG0079,Digital Systems,33.9
+SG0080,Circuits,63.4
+SG0080,Signals,79.3
+SG0080,Digital Systems,79.0
+SG0081,Programming,62.6
+SG0081,Databases,63.9
+SG0081,Networks,47.0
+SG0082,Linear Algebra,60.1
+SG0082,Calculus,56.3
+SG0082,Statistics,61.5
+SG0083,Circuits,98.8
+SG0083,Signals,98.8
+SG0083,Digital Systems,97.0
+SG0084,Linear Algebra,82.3
+SG0084,Calculus,82.7
+SG0084,Statistics,69.8
+SG0085,Programming,49.2
+SG0085,Databases,37.2
+SG0085,Networks,42.1
+SG0086,Programming,76.7
+SG0086,Databases,72.0
+SG0086,Networks,64.5
+SG0087,Programming,81.3
+SG0087,Databases,82.8
+SG0087,Networks,80.6
+SG0088,Linear Algebra,51.6
+SG0088,Calculus,58.2
+SG0088,Statistics,65.0
+SG0089,Programming,44.3
+SG0089,Databases,44.4
+SG0089,Networks,43.8
+SG0090,Linear Algebra,70.2
+SG0090,Calculus,68.1
+SG0090,Statistics,70.5
+SG0091,Circuits,84.4
+SG0091,Signals,86.3
+SG0091,Digital Systems,80.8
+SG0092,Circuits,85.7
+SG0092,Signals,82.4
+SG0092,Digital Systems,83.7
+SG0093,Programming,61.4
+SG0093,Databases,68.2
+SG0093,Networks,71.9
+SG0094,Programming,51.3
+SG0094,Databases,66.2
+SG0094,Networks,58.7
+SG0095,Linear Algebra,65.8
+SG0095,Calculus,84.2
+SG0095,Statistics,77.3
+SG0096,Linear Algebra,73.1
+SG0096,Calculus,73.8
+SG0096,Statistics,84.8
+SG0097,Circuits,37.9
+SG0097,Signals,53.5
+SG0097,Digital Systems,56.9
+SG0098,Programming,61.5
+SG0098,Databases,60.4
+SG0098,Networks,61.8
+SG0099,Linear Algebra,75.0
+SG0099,Calculus,70.0
+SG0099,Statistics,73.3
+SG0100,Linear Algebra,69.2
+SG0100,Calculus,75.1
+SG0100,Statistics,72.4
+SG0101,Programming,70.5
+SG0101,Databases,76.8
+SG0101,Networks,76.3
+SG0102,Circuits,87.3
+SG0102,Signals,90.6
+SG0102,Digital Systems,85.5
+SG0103,Circuits,68.2
+SG0103,Signals,74.0
+SG0103,Digital Systems,68.8
+SG0104,Programming,57.6
+SG0104,Databases,56.2
+SG0104,Networks,50.8
+SG0105,Circuits,48.9
+SG0105,Signals,47.9
+SG0105,Digital Systems,43.2
+SG0106,Circuits,46.1
+SG0106,Signals,56.7
+SG0106,Digital Systems,45.4
+SG0107,Programming,71.5
+SG0107,Databases,66.8
+SG0107,Networks,69.3
+SG0108,Programming,87.5
+SG0108,Databases,82.7
+SG0108,Networks,92.3
+SG0109,Circuits,77.4
+SG0109,Signals,58.2
+SG0109,Digital Systems,66.3
+SG0110,Programming,81.1
+SG0110,Databases,79.5
+SG0110,Networks,88.2
+SG0111,Linear Algebra,51.0
+SG0111,Calculus,50.4
+SG0111,Statistics,49.4
+SG0112,Linear Algebra,60.9
+SG0112,Calculus,61.6
+SG0112,Statistics,59.6
+SG0113,Circuits,52.3
+SG0113,Signals,49.3
+SG0113,Digital Systems,45.8
+SG0114,Linear Algebra,76.1
+SG0114,Calculus,67.5
+SG0114,Statistics,63.7
+SG0115,Programming,90.7
+SG0115,Databases,74.4
+SG0115,Networks,84.5
+SG0116,Circuits,78.1
+SG0116,Signals,76.1
+SG0116,Digital Systems,75.2
+SG0117,Linear Algebra,93.9
+SG0117,Calculus,87.8
+SG0117,Statistics,88.5
+SG0118,Circuits,74.6
+SG0118,Signals,83.9
+SG0118,Digital Systems,81.9
+SG0119,Circuits,94.1
+SG0119,Signals,88.3
+SG0119,Digital Systems,88.2
+SG0120,Circuits,57.3
+SG0120,Signals,52.7
+SG0120,Digital Systems,58.7
+SG0121,Linear Algebra,71.6
+SG0121,Calculus,77.7
+SG0121,Statistics,84.7
+SG0122,Circuits,60.1
+SG0122,Signals,64.9
+SG0122,Digital Systems,68.7
+SG0123,Linear Algebra,69.2
+SG0123,Calculus,73.6
+SG0123,Statistics,63.4
+SG0124,Programming,74.8
+SG0124,Databases,88.7
+SG0124,Networks,88.5
+SG0125,Circuits,87.6
+SG0125,Signals,75.8
+SG0125,Digital Systems,79.2
+SG0126,Circuits,86.2
+SG0126,Signals,78.1
+SG0126,Digital Systems,78.5
+SG0127,Programming,70.2
+SG0127,Databases,65.5
+SG0127,Networks,69.4
+SG0128,Linear Algebra,52.8
+SG0128,Calculus,50.7
+SG0128,Statistics,38.7
+SG0129,Linear Algebra,50.9
+SG0129,Calculus,42.7
+SG0129,Statistics,50.3
+SG0130,Linear Algebra,80.1
+SG0130,Calculus,78.2
+SG0130,Statistics,80.1
+SG0131,Programming,81.4
+SG0131,Databases,86.0
+SG0131,Networks,75.9
+SG0132,Circuits,88.5
+SG0132,Signals,76.9
+SG0132,Digital Systems,84.3
+SG0133,Programming,63.1
+SG0133,Databases,66.8
+SG0133,Networks,56.8
+SG0134,Circuits,66.8
+SG0134,Signals,57.0
+SG0134,Digital Systems,63.0
+SG0135,Programming,56.1
+SG0135,Databases,66.5
+SG0135,Networks,59.7
+SG0136,Circuits,71.4
+SG0136,Signals,66.8
+SG0136,Digital Systems,69.4
+SG0137,Circuits,71.0
+SG0137,Signals,70.3
+SG0137,Digital Systems,63.6
+SG0138,Programming,91.8
+SG0138,Databases,93.0
+SG0138,Networks,80.1
+SG0139,Circuits,49.4
+SG0139,Signals,48.1
+SG0139,Digital Systems,42.4
+SG0140,Circuits,77.7
+SG0140,Signals,76.1
+SG0140,Digital Systems,79.1
+SG0141,Circuits,59.5
+SG0141,Signals,60.7
+SG0141,Digital Systems,64.4
+SG0142,Circuits,58.0
+SG0142,Signals,58.8
+SG0142,Digital Systems,61.5
+SG0143,Programming,62.4
+SG0143,Databases,69.1
+SG0143,Networks,63.1
+SG0144,Programming,43.0
+SG0144,Databases,41.7
+SG0144,Networks,40.2
+SG0145,Programming,70.9
+SG0145,Databases,81.3
+SG0145,Networks,78.1
+SG0146,Programming,52.9
+SG0146,Databases,71.6
+SG0146,Networks,57.1
+SG0147,Programming,54.7
+SG0147,Databases,53.5
+SG0147,Networks,59.8
+SG0148,Programming,76.6
+SG0148,Databases,65.2
+SG0148,Networks,72.1
+SG0149,Programming,71.6
+SG0149,Databases,76.1
+SG0149,Networks,83.6
+SG0150,Circuits,52.3
+SG0150,Signals,66.2
+SG0150,Digital Systems,51.6
+SG0151,Circuits,75.4
+SG0151,Signals,72.1
+SG0151,Digital Systems,78.5
+SG0152,Programming,75.4
+SG0152,Databases,77.3
+SG0152,Networks,78.6
+SG0153,Linear Algebra,53.9
+SG0153,Calculus,51.7
+SG0153,Statistics,58.2
+SG0154,Programming,61.0
+SG0154,Databases,58.3
+SG0154,Networks,51.4
+SG0155,Circuits,61.1
+SG0155,Signals,59.6
+SG0155,Digital Systems,66.8
+SG0156,Linear Algebra,64.0
+SG0156,Calculus,68.3
+SG0156,Statistics,67.0
+SG0157,Linear Algebra,88.6
+SG0157,Calculus,73.9
+SG0157,Statistics,79.2
+SG0158,Programming,67.8
+SG0158,Databases,64.3
+SG0158,Networks,67.0
+SG0159,Linear Algebra,64.0
+SG0159,Calculus,45.9
+SG0159,Statistics,52.3
+SG0160,Linear Algebra,46.0
+SG0160,Calculus,50.6
+SG0160,Statistics,50.2
+SG0161,Linear Algebra,51.0
+SG0161,Calculus,37.6
+SG0161,Statistics,49.2
+SG0162,Circuits,68.2
+SG0162,Signals,63.5
+SG0162,Digital Systems,80.8
+SG0163,Linear Algebra,84.1
+SG0163,Calculus,76.5
+SG0163,Statistics,69.0
+SG0164,Programming,63.1
+SG0164,Databases,58.2
+SG0164,Networks,58.5
+SG0165,Linear Algebra,75.5
+SG0165,Calculus,73.8
+SG0165,Statistics,75.2
+SG0166,Programming,47.4
+SG0166,Databases,55.0
+SG0166,Networks,58.1
+SG0167,Programming,71.2
+SG0167,Databases,70.3
+SG0167,Networks,64.4
+SG0168,Programming,85.8
+SG0168,Databases,85.1
+SG0168,Networks,85.5
+SG0169,Linear Algebra,75.0
+SG0169,Calculus,78.5
+SG0169,Statistics,75.2
+SG0170,Linear Algebra,86.2
+SG0170,Calculus,81.8
+SG0170,Statistics,92.2
+SG0171,Programming,92.0
+SG0171,Databases,83.7
+SG0171,Networks,76.8
+SG0172,Programming,56.9
+SG0172,Databases,53.0
+SG0172,Networks,53.8
+SG0173,Programming,66.1
+SG0173,Databases,53.8
+SG0173,Networks,58.4
+SG0174,Programming,80.4
+SG0174,Databases,81.5
+SG0174,Networks,85.2
+SG0175,Programming,77.8
+SG0175,Databases,71.0
+SG0175,Networks,78.0
+SG0176,Circuits,68.8
+SG0176,Signals,80.8
+SG0176,Digital Systems,75.7
+SG0177,Programming,60.6
+SG0177,Databases,61.7
+SG0177,Networks,63.6
+SG0178,Circuits,88.8
+SG0178,Signals,91.6
+SG0178,Digital Systems,92.5
+SG0179,Circuits,45.2
+SG0179,Signals,49.6
+SG0179,Digital Systems,50.4
+SG0180,Linear Algebra,62.9
+SG0180,Calculus,59.0
+SG0180,Statistics,58.1
+SG0181,Circuits,71.8
+SG0181,Signals,60.9
+SG0181,Digital Systems,65.9
+SG0182,Linear Algebra,41.0
+SG0182,Calculus,44.4
+SG0182,Statistics,32.8
+SG0183,Linear Algebra,50.4
+SG0183,Calculus,53.2
+SG0183,Statistics,52.9
+SG0184,Programming,76.7
+SG0184,Databases,84.3
+SG0184,Networks,81.0
+SG0185,Circuits,72.1
+SG0185,Signals,65.7
+SG0185,Digital Systems,57.6
+SG0186,Circuits,56.3
+SG0186,Signals,60.9
+SG0186,Digital Systems,64.8
+SG0187,Circuits,72.1
+SG0187,Signals,66.0
+SG0187,Digital Systems,69.4
+SG0188,Linear Algebra,91.6
+SG0188,Calculus,99.2
+SG0188,Statistics,100.0
+SG0189,Linear Algebra,51.2
+SG0189,Calculus,34.9
+SG0189,Statistics,48.0
+SG0190,Linear Algebra,61.4
+SG0190,Calculus,65.6
+SG0190,Statistics,45.3
+SG0191,Programming,52.8
+SG0191,Databases,46.1
+SG0191,Networks,64.0
+SG0192,Programming,60.4
+SG0192,Databases,56.6
+SG0192,Networks,67.2
+SG0193,Linear Algebra,73.3
+SG0193,Calculus,84.9
+SG0193,Statistics,82.3
+SG0194,Linear Algebra,95.3
+SG0194,Calculus,94.8
+SG0194,Statistics,91.5
+SG0195,Circuits,90.3
+SG0195,Signals,94.7
+SG0195,Digital Systems,81.7
+SG0196,Linear Algebra,68.1
+SG0196,Calculus,71.6
+SG0196,Statistics,83.3
+SG0197,Linear Algebra,71.5
+SG0197,Calculus,72.4
+SG0197,Statistics,73.0
+SG0198,Circuits,66.7
+SG0198,Signals,68.8
+SG0198,Digital Systems,70.0
+SG0199,Programming,97.3
+SG0199,Databases,91.0
+SG0199,Networks,91.5
+SG0200,Circuits,57.2
+SG0200,Signals,43.4
+SG0200,Digital Systems,57.4
+SG0201,Circuits,69.1
+SG0201,Signals,60.5
+SG0201,Digital Systems,58.3
+SG0202,Programming,77.8
+SG0202,Databases,93.0
+SG0202,Networks,75.8
+SG0203,Linear Algebra,72.4
+SG0203,Calculus,64.9
+SG0203,Statistics,57.7
+SG0204,Programming,69.3
+SG0204,Databases,58.0
+SG0204,Networks,65.4
+SG0205,Programming,81.5
+SG0205,Databases,80.9
+SG0205,Networks,75.1
+SG0206,Programming,88.7
+SG0206,Databases,89.6
+SG0206,Networks,91.9
+SG0207,Linear Algebra,68.7
+SG0207,Calculus,56.7
+SG0207,Statistics,70.0
+SG0208,Linear Algebra,92.5
+SG0208,Calculus,96.7
+SG0208,Statistics,99.3
+SG0209,Programming,74.1
+SG0209,Databases,81.0
+SG0209,Networks,75.0
+SG0210,Linear Algebra,88.0
+SG0210,Calculus,92.5
+SG0210,Statistics,90.6
+SG0211,Programming,45.1
+SG0211,Databases,51.6
+SG0211,Networks,42.8
+SG0212,Linear Algebra,57.7
+SG0212,Calculus,62.9
+SG0212,Statistics,55.8
+SG0213,Linear Algebra,56.3
+SG0213,Calculus,57.3
+SG0213,Statistics,65.9
+SG0214,Circuits,68.7
+SG0214,Signals,52.0
+SG0214,Digital Systems,45.9
+SG0215,Programming,76.8
+SG0215,Databases,66.7
+SG0215,Networks,75.8
+SG0216,Circuits,60.9
+SG0216,Signals,48.6
+SG0216,Digital Systems,55.1
+SG0217,Linear Algebra,37.7
+SG0217,Calculus,40.7
+SG0217,Statistics,36.4
+SG0218,Linear Algebra,28.6
+SG0218,Calculus,24.8
+SG0218,Statistics,24.7
+SG0219,Circuits,68.2
+SG0219,Signals,61.3
+SG0219,Digital Systems,61.9
+SG0220,Circuits,72.0
+SG0220,Signals,77.0
+SG0220,Digital Systems,67.7
+SG0221,Linear Algebra,42.9
+SG0221,Calculus,53.2
+SG0221,Statistics,47.6
+SG0222,Linear Algebra,61.5
+SG0222,Calculus,61.6
+SG0222,Statistics,66.0
+SG0223,Programming,89.6
+SG0223,Databases,85.6
+SG0223,Networks,79.2
+SG0224,Linear Algebra,60.0
+SG0224,Calculus,54.5
+SG0224,Statistics,54.3
+SG0225,Programming,78.0
+SG0225,Databases,76.0
+SG0225,Networks,71.5
+SG0226,Circuits,64.0
+SG0226,Signals,58.2
+SG0226,Digital Systems,56.0
+SG0227,Programming,64.0
+SG0227,Databases,68.9
+SG0227,Networks,76.5
+SG0228,Programming,52.6
+SG0228,Databases,54.3
+SG0228,Networks,46.1
+SG0229,Linear Algebra,93.3
+SG0229,Calculus,98.0
+SG0229,Statistics,96.5
+SG0230,Circuits,73.4
+SG0230,Signals,78.1
+SG0230,Digital Systems,71.3
+SG0231,Linear Algebra,47.1
+SG0231,Calculus,51.0
+SG0231,Statistics,44.8
+SG0232,Linear Algebra,70.5
+SG0232,Calculus,60.8
+SG0232,Statistics,63.2
+SG0233,Programming,73.7
+SG0233,Databases,63.9
+SG0233,Networks,67.3
+SG0234,Circuits,67.3
+SG0234,Signals,61.3
+SG0234,Digital Systems,65.1
+SG0235,Circuits,61.6
+SG0235,Signals,64.6
+SG0235,Digital Systems,69.9
+SG0236,Programming,55.2
+SG0236,Databases,50.5
+SG0236,Networks,49.1
+SG0237,Circuits,60.4
+SG0237,Signals,53.5
+SG0237,Digital Systems,47.2
+SG0238,Circuits,83.6
+SG0238,Signals,82.7
+SG0238,Digital Systems,68.2
+SG0239,Circuits,65.9
+SG0239,Signals,60.4
+SG0239,Digital Systems,58.0
+SG0240,Circuits,60.9
+SG0240,Signals,61.0
+SG0240,Digital Systems,57.0
+SG0241,Circuits,72.4
+SG0241,Signals,77.5
+SG0241,Digital Systems,69.5
+SG0242,Programming,60.2
+SG0242,Databases,64.9
+SG0242,Networks,70.3
+SG0243,Programming,50.5
+SG0243,Databases,50.3
+SG0243,Networks,56.5
+SG0244,Programming,53.8
+SG0244,Databases,57.7
+SG0244,Networks,60.5
+SG0245,Programming,46.5
+SG0245,Databases,51.7
+SG0245,Networks,47.1
+SG0246,Circuits,67.1
+SG0246,Signals,65.9
+SG0246,Digital Systems,68.4
+SG0247,Linear Algebra,86.6
+SG0247,Calculus,93.8
+SG0247,Statistics,84.2
+SG0248,Circuits,81.8
+SG0248,Signals,88.5
+SG0248,Digital Systems,94.8
+SG0249,Linear Algebra,64.6
+SG0249,Calculus,69.7
+SG0249,Statistics,69.2
+SG0250,Circuits,78.7
+SG0250,Signals,78.1
+SG0250,Digital Systems,77.7
+SG0251,Circuits,79.0
+SG0251,Signals,84.5
+SG0251,Digital Systems,76.8
+SG0252,Programming,83.4
+SG0252,Databases,93.6
+SG0252,Networks,92.2
+SG0253,Programming,63.0
+SG0253,Databases,60.9
+SG0253,Networks,53.9
+SG0254,Programming,57.7
+SG0254,Databases,58.5
+SG0254,Networks,55.2
+SG0255,Circuits,71.5
+SG0255,Signals,68.7
+SG0255,Digital Systems,79.2
+SG0256,Programming,70.7
+SG0256,Databases,64.7
+SG0256,Networks,66.4
+SG0257,Programming,71.8
+SG0257,Databases,85.0
+SG0257,Networks,81.2
+SG0258,Circuits,100.0
+SG0258,Signals,100.0
+SG0258,Digital Systems,95.8
+SG0259,Circuits,50.5
+SG0259,Signals,56.8
+SG0259,Digital Systems,36.8
+SG0260,Circuits,54.9
+SG0260,Signals,50.2
+SG0260,Digital Systems,56.5
+SG0261,Circuits,53.7
+SG0261,Signals,55.3
+SG0261,Digital Systems,52.2
+SG0262,Circuits,68.5
+SG0262,Signals,73.9
+SG0262,Digital Systems,73.0
+SG0263,Circuits,60.6
+SG0263,Signals,56.6
+SG0263,Digital Systems,50.8
+SG0264,Linear Algebra,54.3
+SG0264,Calculus,48.9
+SG0264,Statistics,48.7
+SG0265,Linear Algebra,67.0
+SG0265,Calculus,65.2
+SG0265,Statistics,68.1
+SG0266,Linear Algebra,98.0
+SG0266,Calculus,94.9
+SG0266,Statistics,98.6
+SG0267,Linear Algebra,43.1
+SG0267,Calculus,46.8
+SG0267,Statistics,38.8
+SG0268,Circuits,77.1
+SG0268,Signals,72.7
+SG0268,Digital Systems,75.7
+SG0269,Circuits,69.2
+SG0269,Signals,65.6
+SG0269,Digital Systems,71.2
+SG0270,Programming,70.2
+SG0270,Databases,62.5
+SG0270,Networks,67.3
+SG0271,Linear Algebra,46.5
+SG0271,Calculus,47.0
+SG0271,Statistics,46.1
+SG0272,Programming,69.6
+SG0272,Databases,56.5
+SG0272,Networks,58.1
+SG0273,Programming,57.1
+SG0273,Databases,52.7
+SG0273,Networks,58.9
+SG0274,Programming,99.4
+SG0274,Databases,96.7
+SG0274,Networks,91.2
+SG0275,Linear Algebra,47.4
+SG0275,Calculus,44.2
+SG0275,Statistics,48.0
+SG0276,Circuits,89.2
+SG0276,Signals,93.7
+SG0276,Digital Systems,95.6
+SG0277,Linear Algebra,85.5
+SG0277,Calculus,86.9
+SG0277,Statistics,82.5
+SG0278,Linear Algebra,57.6
+SG0278,Calculus,49.7
+SG0278,Statistics,53.1
+SG0279,Linear Algebra,61.0
+SG0279,Calculus,64.2
+SG0279,Statistics,69.9
+SG0280,Circuits,64.1
+SG0280,Signals,66.7
+SG0280,Digital Systems,77.8
+SG0281,Circuits,79.0
+SG0281,Signals,78.4
+SG0281,Digital Systems,70.0
+SG0282,Linear Algebra,67.0
+SG0282,Calculus,52.2
+SG0282,Statistics,61.0
+SG0283,Linear Algebra,68.3
+SG0283,Calculus,61.1
+SG0283,Statistics,59.8
+SG0284,Programming,80.9
+SG0284,Databases,77.8
+SG0284,Networks,77.1
+SG0285,Circuits,52.9
+SG0285,Signals,49.2
+SG0285,Digital Systems,49.2
+SG0286,Programming,92.3
+SG0286,Databases,98.8
+SG0286,Networks,96.8
+SG0287,Programming,86.0
+SG0287,Databases,88.0
+SG0287,Networks,82.8
+SG0288,Linear Algebra,41.9
+SG0288,Calculus,41.5
+SG0288,Statistics,38.1
+SG0289,Linear Algebra,78.0
+SG0289,Calculus,85.1
+SG0289,Statistics,76.5
+SG0290,Circuits,54.1
+SG0290,Signals,54.1
+SG0290,Digital Systems,54.7
+SG0291,Programming,63.5
+SG0291,Databases,51.7
+SG0291,Networks,64.8
+SG0292,Programming,81.8
+SG0292,Databases,84.5
+SG0292,Networks,81.8
+SG0293,Linear Algebra,61.9
+SG0293,Calculus,65.4
+SG0293,Statistics,67.5
+SG0294,Circuits,69.8
+SG0294,Signals,61.0
+SG0294,Digital Systems,61.5
+SG0295,Circuits,47.6
+SG0295,Signals,45.1
+SG0295,Digital Systems,46.0
+SG0296,Programming,61.4
+SG0296,Databases,44.0
+SG0296,Networks,55.1
+SG0297,Circuits,82.4
+SG0297,Signals,72.7
+SG0297,Digital Systems,81.6
+SG0298,Circuits,57.0
+SG0298,Signals,38.3
+SG0298,Digital Systems,44.7
+SG0299,Circuits,60.4
+SG0299,Signals,65.7
+SG0299,Digital Systems,60.4
+SG0300,Programming,79.5
+SG0300,Databases,82.3
+SG0300,Networks,75.0
+SG0301,Programming,47.6
+SG0301,Databases,47.9
+SG0301,Networks,45.3
+SG0302,Programming,69.0
+SG0302,Databases,57.8
+SG0302,Networks,73.3
+SG0303,Linear Algebra,91.4
+SG0303,Calculus,90.2
+SG0303,Statistics,86.9
+SG0304,Linear Algebra,48.5
+SG0304,Calculus,31.9
+SG0304,Statistics,33.0
+SG0305,Linear Algebra,88.2
+SG0305,Calculus,97.2
+SG0305,Statistics,96.7
+SG0306,Circuits,46.0
+SG0306,Signals,49.7
+SG0306,Digital Systems,44.0
+SG0307,Programming,91.4
+SG0307,Databases,89.5
+SG0307,Networks,93.5
+SG0308,Circuits,62.3
+SG0308,Signals,61.9
+SG0308,Digital Systems,70.3
+SG0309,Circuits,71.1
+SG0309,Signals,62.8
+SG0309,Digital Systems,60.9
+SG0310,Circuits,54.3
+SG0310,Signals,64.1
+SG0310,Digital Systems,56.1
+SG0311,Circuits,63.8
+SG0311,Signals,48.5
+SG0311,Digital Systems,51.9
+SG0312,Circuits,41.9
+SG0312,Signals,51.4
+SG0312,Digital Systems,40.4
+SG0313,Linear Algebra,65.2
+SG0313,Calculus,63.8
+SG0313,Statistics,55.0
+SG0314,Circuits,86.1
+SG0314,Signals,74.6
+SG0314,Digital Systems,81.6
+SG0315,Linear Algebra,74.2
+SG0315,Calculus,79.6
+SG0315,Statistics,75.0
+SG0316,Programming,72.3
+SG0316,Databases,56.3
+SG0316,Networks,61.5
+SG0317,Circuits,91.3
+SG0317,Signals,97.8
+SG0317,Digital Systems,92.1
+SG0318,Programming,92.3
+SG0318,Databases,88.1
+SG0318,Networks,83.6
+SG0319,Circuits,80.5
+SG0319,Signals,71.6
+SG0319,Digital Systems,76.6
+SG0320,Programming,85.0
+SG0320,Databases,91.6
+SG0320,Networks,79.6
+SG0321,Linear Algebra,85.8
+SG0321,Calculus,91.0
+SG0321,Statistics,87.3
+SG0322,Programming,67.4
+SG0322,Databases,55.9
+SG0322,Networks,65.1
+SG0323,Linear Algebra,43.1
+SG0323,Calculus,41.1
+SG0323,Statistics,38.6
+SG0324,Programming,38.5
+SG0324,Databases,42.6
+SG0324,Networks,40.7
+SG0325,Circuits,59.4
+SG0325,Signals,67.7
+SG0325,Digital Systems,60.8
+SG0326,Programming,77.4
+SG0326,Databases,81.5
+SG0326,Networks,71.8
+SG0327,Circuits,74.2
+SG0327,Signals,75.4
+SG0327,Digital Systems,71.8
+SG0328,Circuits,61.8
+SG0328,Signals,70.1
+SG0328,Digital Systems,68.5
+SG0329,Linear Algebra,91.9
+SG0329,Calculus,93.2
+SG0329,Statistics,89.4
+SG0330,Programming,64.9
+SG0330,Databases,58.9
+SG0330,Networks,55.2
+SG0331,Programming,58.0
+SG0331,Databases,54.1
+SG0331,Networks,54.8
+SG0332,Circuits,78.6
+SG0332,Signals,81.7
+SG0332,Digital Systems,87.8
+SG0333,Circuits,60.6
+SG0333,Signals,64.4
+SG0333,Digital Systems,68.2
+SG0334,Linear Algebra,95.7
+SG0334,Calculus,99.8
+SG0334,Statistics,99.8
+SG0335,Circuits,77.9
+SG0335,Signals,67.8
+SG0335,Digital Systems,70.4
+SG0336,Circuits,63.8
+SG0336,Signals,63.2
+SG0336,Digital Systems,68.5
+SG0337,Programming,86.9
+SG0337,Databases,81.1
+SG0337,Networks,76.9
+SG0338,Programming,80.5
+SG0338,Databases,79.6
+SG0338,Networks,79.6
+SG0339,Circuits,82.3
+SG0339,Signals,83.5
+SG0339,Digital Systems,85.0
+SG0340,Circuits,72.4
+SG0340,Signals,75.9
+SG0340,Digital Systems,72.4
+SG0341,Circuits,61.5
+SG0341,Signals,55.9
+SG0341,Digital Systems,48.9
+SG0342,Linear Algebra,69.8
+SG0342,Calculus,70.5
+SG0342,Statistics,52.4
+SG0343,Linear Algebra,45.0
+SG0343,Calculus,49.2
+SG0343,Statistics,57.0
+SG0344,Programming,73.6
+SG0344,Databases,75.8
+SG0344,Networks,72.8
+SG0345,Programming,54.6
+SG0345,Databases,55.2
+SG0345,Networks,60.8
+SG0346,Linear Algebra,49.0
+SG0346,Calculus,54.2
+SG0346,Statistics,48.4
+SG0347,Circuits,59.4
+SG0347,Signals,55.8
+SG0347,Digital Systems,67.6
+SG0348,Circuits,38.6
+SG0348,Signals,46.5
+SG0348,Digital Systems,47.0
+SG0349,Programming,87.9
+SG0349,Databases,87.7
+SG0349,Networks,78.7
+SG0350,Linear Algebra,47.9
+SG0350,Calculus,64.9
+SG0350,Statistics,56.5
+SG0351,Circuits,60.5
+SG0351,Signals,48.2
+SG0351,Digital Systems,60.2
+SG0352,Programming,78.5
+SG0352,Databases,78.2
+SG0352,Networks,80.2
+SG0353,Circuits,64.7
+SG0353,Signals,56.8
+SG0353,Digital Systems,60.1
+SG0354,Programming,89.3
+SG0354,Databases,81.8
+SG0354,Networks,82.1
+SG0355,Programming,55.5
+SG0355,Databases,61.1
+SG0355,Networks,69.4
+SG0356,Linear Algebra,71.0
+SG0356,Calculus,81.6
+SG0356,Statistics,79.4
+SG0357,Programming,90.5
+SG0357,Databases,74.7
+SG0357,Networks,84.0
+SG0358,Circuits,55.7
+SG0358,Signals,48.6
+SG0358,Digital Systems,49.5
+SG0359,Programming,65.5
+SG0359,Databases,64.5
+SG0359,Networks,53.7
+SG0360,Circuits,48.2
+SG0360,Signals,33.8
+SG0360,Digital Systems,49.1
+SG0361,Linear Algebra,40.5
+SG0361,Calculus,34.5
+SG0361,Statistics,45.1
+SG0362,Programming,64.7
+SG0362,Databases,66.4
+SG0362,Networks,65.2
+SG0363,Programming,87.8
+SG0363,Databases,85.8
+SG0363,Networks,88.1
+SG0364,Programming,100.0
+SG0364,Databases,100.0
+SG0364,Networks,100.0
+SG0365,Circuits,51.7
+SG0365,Signals,38.7
+SG0365,Digital Systems,39.4
+SG0366,Programming,58.2
+SG0366,Databases,58.5
+SG0366,Networks,47.6
+SG0367,Programming,45.6
+SG0367,Databases,41.5
+SG0367,Networks,45.4
+SG0368,Circuits,59.6
+SG0368,Signals,56.6
+SG0368,Digital Systems,71.5
+SG0369,Circuits,39.5
+SG0369,Signals,42.3
+SG0369,Digital Systems,39.8
+SG0370,Circuits,38.8
+SG0370,Signals,33.4
+SG0370,Digital Systems,35.0
+SG0371,Linear Algebra,86.1
+SG0371,Calculus,92.0
+SG0371,Statistics,92.4
+SG0372,Circuits,65.6
+SG0372,Signals,61.5
+SG0372,Digital Systems,60.0
+SG0373,Circuits,86.7
+SG0373,Signals,80.0
+SG0373,Digital Systems,79.6
+SG0374,Programming,65.2
+SG0374,Databases,65.6
+SG0374,Networks,60.5
+SG0375,Programming,51.6
+SG0375,Databases,53.2
+SG0375,Networks,54.0
+SG0376,Linear Algebra,55.8
+SG0376,Calculus,60.6
+SG0376,Statistics,58.0
+SG0377,Circuits,52.5
+SG0377,Signals,59.1
+SG0377,Digital Systems,46.5
+SG0378,Circuits,80.1
+SG0378,Signals,83.2
+SG0378,Digital Systems,74.0
+SG0379,Programming,68.8
+SG0379,Databases,77.6
+SG0379,Networks,75.0
+SG0380,Circuits,87.9
+SG0380,Signals,90.4
+SG0380,Digital Systems,94.2
+SG0381,Programming,68.2
+SG0381,Databases,67.4
+SG0381,Networks,64.8
+SG0382,Linear Algebra,63.5
+SG0382,Calculus,56.8
+SG0382,Statistics,68.1
+SG0383,Linear Algebra,52.1
+SG0383,Calculus,47.8
+SG0383,Statistics,51.1
+SG0384,Circuits,97.7
+SG0384,Signals,97.2
+SG0384,Digital Systems,96.4
+SG0385,Linear Algebra,75.1
+SG0385,Calculus,69.0
+SG0385,Statistics,77.6
+SG0386,Programming,59.6
+SG0386,Databases,69.8
+SG0386,Networks,72.3
+SG0387,Programming,58.0
+SG0387,Databases,53.7
+SG0387,Networks,53.1
+SG0388,Programming,52.5
+SG0388,Databases,54.0
+SG0388,Networks,50.3
+SG0389,Programming,49.2
+SG0389,Databases,50.5
+SG0389,Networks,50.1
+SG0390,Linear Algebra,73.7
+SG0390,Calculus,73.1
+SG0390,Statistics,67.2
+SG0391,Programming,76.8
+SG0391,Databases,65.0
+SG0391,Networks,60.0
+SG0392,Circuits,56.5
+SG0392,Signals,57.3
+SG0392,Digital Systems,72.8
+SG0393,Linear Algebra,62.9
+SG0393,Calculus,70.9
+SG0393,Statistics,71.9
+SG0394,Linear Algebra,73.3
+SG0394,Calculus,73.0
+SG0394,Statistics,69.7
+SG0395,Circuits,67.5
+SG0395,Signals,63.3
+SG0395,Digital Systems,63.3
+SG0396,Circuits,39.9
+SG0396,Signals,39.5
+SG0396,Digital Systems,37.5
+SG0397,Linear Algebra,93.7
+SG0397,Calculus,92.2
+SG0397,Statistics,96.3
+SG0398,Circuits,51.3
+SG0398,Signals,59.1
+SG0398,Digital Systems,61.9
+SG0399,Circuits,60.2
+SG0399,Signals,60.2
+SG0399,Digital Systems,59.6
+SG0400,Linear Algebra,40.8
+SG0400,Calculus,47.2
+SG0400,Statistics,50.9
+SG0401,Linear Algebra,71.9
+SG0401,Calculus,63.3
+SG0401,Statistics,67.6
+SG0402,Circuits,84.3
+SG0402,Signals,85.5
+SG0402,Digital Systems,86.2
+SG0403,Programming,82.0
+SG0403,Databases,80.1
+SG0403,Networks,85.7
+SG0404,Linear Algebra,69.2
+SG0404,Calculus,79.9
+SG0404,Statistics,73.4
+SG0405,Circuits,65.7
+SG0405,Signals,57.8
+SG0405,Digital Systems,57.5
+SG0406,Circuits,45.1
+SG0406,Signals,42.2
+SG0406,Digital Systems,35.7
+SG0407,Linear Algebra,55.7
+SG0407,Calculus,43.6
+SG0407,Statistics,58.6
+SG0408,Circuits,69.1
+SG0408,Signals,66.8
+SG0408,Digital Systems,69.7
+SG0409,Programming,90.0
+SG0409,Databases,89.8
+SG0409,Networks,91.4
+SG0410,Programming,99.6
+SG0410,Databases,97.7
+SG0410,Networks,100.0
+SG0411,Linear Algebra,61.1
+SG0411,Calculus,55.5
+SG0411,Statistics,61.6
+SG0412,Circuits,68.1
+SG0412,Signals,58.9
+SG0412,Digital Systems,55.6
+SG0413,Circuits,86.5
+SG0413,Signals,84.9
+SG0413,Digital Systems,92.5
+SG0414,Circuits,97.0
+SG0414,Signals,97.8
+SG0414,Digital Systems,96.5
+SG0415,Programming,93.0
+SG0415,Databases,84.2
+SG0415,Networks,88.5
+SG0416,Linear Algebra,79.0
+SG0416,Calculus,73.2
+SG0416,Statistics,78.9
+SG0417,Circuits,59.3
+SG0417,Signals,54.4
+SG0417,Digital Systems,59.6
+SG0418,Programming,92.4
+SG0418,Databases,98.0
+SG0418,Networks,87.1
+SG0419,Linear Algebra,90.6
+SG0419,Calculus,91.9
+SG0419,Statistics,94.0
+SG0420,Linear Algebra,87.5
+SG0420,Calculus,75.3
+SG0420,Statistics,75.6
+SG0421,Circuits,43.9
+SG0421,Signals,39.5
+SG0421,Digital Systems,38.3
+SG0422,Linear Algebra,63.5
+SG0422,Calculus,71.8
+SG0422,Statistics,70.6
+SG0423,Linear Algebra,61.8
+SG0423,Calculus,62.2
+SG0423,Statistics,59.6
+SG0424,Programming,92.6
+SG0424,Databases,88.9
+SG0424,Networks,88.2
+SG0425,Programming,48.3
+SG0425,Databases,53.7
+SG0425,Networks,47.3
+SG0426,Linear Algebra,72.5
+SG0426,Calculus,70.0
+SG0426,Statistics,69.9
+SG0427,Programming,74.9
+SG0427,Databases,75.1
+SG0427,Networks,75.0
+SG0428,Linear Algebra,74.5
+SG0428,Calculus,70.1
+SG0428,Statistics,73.6
+SG0429,Circuits,83.8
+SG0429,Signals,85.0
+SG0429,Digital Systems,84.9
+SG0430,Circuits,60.8
+SG0430,Signals,81.7
+SG0430,Digital Systems,70.5
+SG0431,Circuits,60.3
+SG0431,Signals,61.9
+SG0431,Digital Systems,62.0
+SG0432,Programming,86.5
+SG0432,Databases,81.5
+SG0432,Networks,84.4
+SG0433,Linear Algebra,67.2
+SG0433,Calculus,70.2
+SG0433,Statistics,71.4
+SG0434,Programming,69.0
+SG0434,Databases,73.4
+SG0434,Networks,63.5
+SG0435,Linear Algebra,78.8
+SG0435,Calculus,86.9
+SG0435,Statistics,87.5
+SG0436,Programming,72.9
+SG0436,Databases,77.7
+SG0436,Networks,63.6
+SG0437,Circuits,87.8
+SG0437,Signals,80.3
+SG0437,Digital Systems,80.9
+SG0438,Programming,42.1
+SG0438,Databases,35.9
+SG0438,Networks,39.6
+SG0439,Linear Algebra,86.1
+SG0439,Calculus,88.6
+SG0439,Statistics,85.6
+SG0440,Linear Algebra,78.9
+SG0440,Calculus,70.8
+SG0440,Statistics,72.6
+SG0441,Circuits,77.7
+SG0441,Signals,81.1
+SG0441,Digital Systems,70.8
+SG0442,Linear Algebra,74.7
+SG0442,Calculus,69.5
+SG0442,Statistics,81.8
+SG0443,Linear Algebra,67.9
+SG0443,Calculus,64.2
+SG0443,Statistics,58.9
+SG0444,Programming,70.2
+SG0444,Databases,82.9
+SG0444,Networks,80.8
+SG0445,Circuits,59.4
+SG0445,Signals,61.8
+SG0445,Digital Systems,64.7
+SG0446,Programming,53.2
+SG0446,Databases,65.7
+SG0446,Networks,51.9
+SG0447,Linear Algebra,74.9
+SG0447,Calculus,62.9
+SG0447,Statistics,62.8
+SG0448,Circuits,64.8
+SG0448,Signals,54.2
+SG0448,Digital Systems,58.0
+SG0449,Programming,65.7
+SG0449,Databases,63.9
+SG0449,Networks,70.0
+SG0450,Linear Algebra,77.8
+SG0450,Calculus,68.9
+SG0450,Statistics,80.7
+SG0451,Linear Algebra,80.2
+SG0451,Calculus,71.6
+SG0451,Statistics,78.5
+SG0452,Circuits,63.6
+SG0452,Signals,77.5
+SG0452,Digital Systems,77.9
+SG0453,Programming,76.7
+SG0453,Databases,91.8
+SG0453,Networks,84.1
+SG0454,Circuits,67.6
+SG0454,Signals,71.5
+SG0454,Digital Systems,63.8
+SG0455,Programming,95.0
+SG0455,Databases,99.6
+SG0455,Networks,98.3
+SG0456,Programming,76.8
+SG0456,Databases,67.3
+SG0456,Networks,63.6
+SG0457,Linear Algebra,57.7
+SG0457,Calculus,53.3
+SG0457,Statistics,52.1
+SG0458,Circuits,79.8
+SG0458,Signals,66.5
+SG0458,Digital Systems,85.1
+SG0459,Circuits,58.1
+SG0459,Signals,63.5
+SG0459,Digital Systems,57.9
+SG0460,Linear Algebra,70.8
+SG0460,Calculus,64.5
+SG0460,Statistics,61.7
+SG0461,Programming,62.0
+SG0461,Databases,57.3
+SG0461,Networks,59.2
+SG0462,Linear Algebra,54.9
+SG0462,Calculus,47.3
+SG0462,Statistics,57.2
+SG0463,Programming,24.7
+SG0463,Databases,24.4
+SG0463,Networks,27.1
+SG0464,Programming,64.0
+SG0464,Databases,60.2
+SG0464,Networks,64.8
+SG0465,Linear Algebra,57.5
+SG0465,Calculus,62.5
+SG0465,Statistics,62.2
+SG0466,Circuits,60.5
+SG0466,Signals,53.3
+SG0466,Digital Systems,61.0
+SG0467,Programming,51.8
+SG0467,Databases,51.9
+SG0467,Networks,62.0
+SG0468,Programming,59.3
+SG0468,Databases,64.1
+SG0468,Networks,57.9
+SG0469,Circuits,90.2
+SG0469,Signals,84.8
+SG0469,Digital Systems,85.0
+SG0470,Programming,52.5
+SG0470,Databases,46.7
+SG0470,Networks,51.6
+SG0471,Programming,85.4
+SG0471,Databases,81.0
+SG0471,Networks,83.6
+SG0472,Programming,73.8
+SG0472,Databases,79.4
+SG0472,Networks,77.8
+SG0473,Circuits,68.2
+SG0473,Signals,66.2
+SG0473,Digital Systems,75.8
+SG0474,Circuits,63.8
+SG0474,Signals,68.5
+SG0474,Digital Systems,65.3
+SG0475,Circuits,67.8
+SG0475,Signals,68.5
+SG0475,Digital Systems,87.8
+SG0476,Programming,90.2
+SG0476,Databases,88.3
+SG0476,Networks,79.4
+SG0477,Linear Algebra,81.2
+SG0477,Calculus,86.6
+SG0477,Statistics,95.2
+SG0478,Circuits,64.0
+SG0478,Signals,67.3
+SG0478,Digital Systems,46.7
+SG0479,Programming,81.1
+SG0479,Databases,74.8
+SG0479,Networks,85.2
+SG0480,Programming,85.2
+SG0480,Databases,85.7
+SG0480,Networks,86.6
+SG0481,Circuits,92.5
+SG0481,Signals,95.6
+SG0481,Digital Systems,93.5
+SG0482,Circuits,57.7
+SG0482,Signals,53.9
+SG0482,Digital Systems,62.2
+SG0483,Circuits,87.2
+SG0483,Signals,87.5
+SG0483,Digital Systems,86.0
+SG0484,Linear Algebra,94.1
+SG0484,Calculus,84.6
+SG0484,Statistics,85.7
+SG0485,Circuits,42.4
+SG0485,Signals,38.4
+SG0485,Digital Systems,40.2
+SG0486,Linear Algebra,51.7
+SG0486,Calculus,50.1
+SG0486,Statistics,55.2
+SG0487,Circuits,72.5
+SG0487,Signals,79.5
+SG0487,Digital Systems,75.8
+SG0488,Programming,71.9
+SG0488,Databases,67.9
+SG0488,Networks,74.6
+SG0489,Programming,72.5
+SG0489,Databases,82.5
+SG0489,Networks,72.9
+SG0490,Linear Algebra,49.0
+SG0490,Calculus,62.4
+SG0490,Statistics,57.1
+SG0491,Circuits,45.4
+SG0491,Signals,54.9
+SG0491,Digital Systems,53.2
+SG0492,Programming,87.9
+SG0492,Databases,95.2
+SG0492,Networks,94.2
+SG0493,Programming,73.2
+SG0493,Databases,83.8
+SG0493,Networks,83.0
+SG0494,Circuits,78.9
+SG0494,Signals,62.9
+SG0494,Digital Systems,64.8
+SG0495,Programming,61.5
+SG0495,Databases,69.3
+SG0495,Networks,54.9
+SG0496,Circuits,87.2
+SG0496,Signals,81.5
+SG0496,Digital Systems,85.0
+SG0497,Linear Algebra,78.0
+SG0497,Calculus,78.0
+SG0497,Statistics,66.8
+SG0498,Programming,71.3
+SG0498,Databases,58.7
+SG0498,Networks,68.5
+SG0499,Linear Algebra,59.2
+SG0499,Calculus,62.1
+SG0499,Statistics,57.6
+SG0500,Linear Algebra,80.8
+SG0500,Calculus,83.8
+SG0500,Statistics,76.7
+SG0501,Circuits,67.6
+SG0501,Signals,68.4
+SG0501,Digital Systems,61.2
+SG0502,Linear Algebra,71.3
+SG0502,Calculus,73.9
+SG0502,Statistics,74.6
+SG0503,Linear Algebra,35.9
+SG0503,Calculus,28.3
+SG0503,Statistics,43.2
+SG0504,Programming,46.0
+SG0504,Databases,53.4
+SG0504,Networks,44.1
+SG0505,Circuits,55.0
+SG0505,Signals,52.6
+SG0505,Digital Systems,59.9
+SG0506,Programming,74.6
+SG0506,Databases,80.1
+SG0506,Networks,80.8
+SG0507,Programming,97.9
+SG0507,Databases,87.8
+SG0507,Networks,88.9
+SG0508,Circuits,67.1
+SG0508,Signals,76.5
+SG0508,Digital Systems,62.1
+SG0509,Circuits,94.1
+SG0509,Signals,99.1
+SG0509,Digital Systems,93.8
+SG0510,Linear Algebra,80.7
+SG0510,Calculus,74.9
+SG0510,Statistics,69.2
+SG0511,Linear Algebra,81.2
+SG0511,Calculus,73.3
+SG0511,Statistics,73.6
+SG0512,Circuits,76.6
+SG0512,Signals,70.1
+SG0512,Digital Systems,83.0
+SG0513,Programming,87.9
+SG0513,Databases,78.1
+SG0513,Networks,92.9
+SG0514,Programming,92.3
+SG0514,Databases,95.8
+SG0514,Networks,93.6
+SG0515,Linear Algebra,73.2
+SG0515,Calculus,69.5
+SG0515,Statistics,73.2
+SG0516,Circuits,67.7
+SG0516,Signals,80.9
+SG0516,Digital Systems,76.8
+SG0517,Programming,43.9
+SG0517,Databases,60.3
+SG0517,Networks,44.6
+SG0518,Linear Algebra,59.5
+SG0518,Calculus,60.0
+SG0518,Statistics,79.0
+SG0519,Circuits,79.0
+SG0519,Signals,75.1
+SG0519,Digital Systems,81.4
+SG0520,Circuits,45.6
+SG0520,Signals,57.6
+SG0520,Digital Systems,55.3
+SG0521,Linear Algebra,31.1
+SG0521,Calculus,31.6
+SG0521,Statistics,25.4
+SG0522,Linear Algebra,81.7
+SG0522,Calculus,76.1
+SG0522,Statistics,80.8
+SG0523,Programming,73.1
+SG0523,Databases,84.3
+SG0523,Networks,82.0
+SG0524,Linear Algebra,93.1
+SG0524,Calculus,97.3
+SG0524,Statistics,87.6
+SG0525,Linear Algebra,71.1
+SG0525,Calculus,65.3
+SG0525,Statistics,69.1
+SG0526,Programming,40.8
+SG0526,Databases,37.4
+SG0526,Networks,38.8
+SG0527,Circuits,81.9
+SG0527,Signals,88.0
+SG0527,Digital Systems,76.4
+SG0528,Linear Algebra,44.2
+SG0528,Calculus,48.0
+SG0528,Statistics,47.8
+SG0529,Programming,51.4
+SG0529,Databases,51.0
+SG0529,Networks,35.4
+SG0530,Circuits,88.6
+SG0530,Signals,88.8
+SG0530,Digital Systems,83.7
+SG0531,Linear Algebra,81.4
+SG0531,Calculus,84.0
+SG0531,Statistics,87.7
+SG0532,Linear Algebra,63.3
+SG0532,Calculus,71.2
+SG0532,Statistics,66.9
+SG0533,Programming,69.8
+SG0533,Databases,60.1
+SG0533,Networks,71.6
+SG0534,Linear Algebra,61.8
+SG0534,Calculus,56.6
+SG0534,Statistics,58.4
+SG0535,Programming,77.7
+SG0535,Databases,70.5
+SG0535,Networks,79.7
+SG0536,Circuits,45.9
+SG0536,Signals,37.2
+SG0536,Digital Systems,48.2
+SG0537,Programming,49.6
+SG0537,Databases,44.9
+SG0537,Networks,60.5
+SG0538,Linear Algebra,69.1
+SG0538,Calculus,69.1
+SG0538,Statistics,67.4
+SG0539,Circuits,92.2
+SG0539,Signals,83.6
+SG0539,Digital Systems,84.1
+SG0540,Linear Algebra,67.5
+SG0540,Calculus,70.3
+SG0540,Statistics,64.2
+SG0541,Circuits,70.4
+SG0541,Signals,82.1
+SG0541,Digital Systems,61.9
+SG0542,Circuits,92.4
+SG0542,Signals,82.9
+SG0542,Digital Systems,83.6
+SG0543,Programming,55.1
+SG0543,Databases,40.8
+SG0543,Networks,57.0
+SG0544,Circuits,88.3
+SG0544,Signals,95.0
+SG0544,Digital Systems,96.9
+SG0545,Linear Algebra,92.8
+SG0545,Calculus,90.8
+SG0545,Statistics,89.7
+SG0546,Linear Algebra,71.2
+SG0546,Calculus,65.8
+SG0546,Statistics,66.5
+SG0547,Circuits,63.5
+SG0547,Signals,63.7
+SG0547,Digital Systems,70.2
+SG0548,Circuits,51.7
+SG0548,Signals,52.4
+SG0548,Digital Systems,50.1
+SG0549,Linear Algebra,91.0
+SG0549,Calculus,84.6
+SG0549,Statistics,83.3
+SG0550,Linear Algebra,52.3
+SG0550,Calculus,46.0
+SG0550,Statistics,58.9
+SG0551,Linear Algebra,99.2
+SG0551,Calculus,96.7
+SG0551,Statistics,91.3
+SG0552,Circuits,77.5
+SG0552,Signals,67.9
+SG0552,Digital Systems,66.3
+SG0553,Circuits,47.5
+SG0553,Signals,59.2
+SG0553,Digital Systems,43.9
+SG0554,Programming,68.8
+SG0554,Databases,65.3
+SG0554,Networks,73.2
+SG0555,Circuits,75.1
+SG0555,Signals,65.0
+SG0555,Digital Systems,73.3
+SG0556,Programming,61.7
+SG0556,Databases,64.5
+SG0556,Networks,74.8
+SG0557,Linear Algebra,82.1
+SG0557,Calculus,68.2
+SG0557,Statistics,81.4
+SG0558,Programming,53.4
+SG0558,Databases,63.3
+SG0558,Networks,57.4
+SG0559,Circuits,85.5
+SG0559,Signals,69.1
+SG0559,Digital Systems,74.8
+SG0560,Circuits,92.1
+SG0560,Signals,81.5
+SG0560,Digital Systems,93.3
+SG0561,Programming,67.0
+SG0561,Databases,64.2
+SG0561,Networks,71.6
+SG0562,Linear Algebra,80.0
+SG0562,Calculus,68.2
+SG0562,Statistics,67.7
+SG0563,Linear Algebra,69.7
+SG0563,Calculus,71.7
+SG0563,Statistics,76.3
+SG0564,Linear Algebra,21.8
+SG0564,Calculus,26.0
+SG0564,Statistics,25.0
+SG0565,Programming,70.5
+SG0565,Databases,83.9
+SG0565,Networks,76.4
+SG0566,Linear Algebra,71.8
+SG0566,Calculus,70.5
+SG0566,Statistics,77.0
+SG0567,Circuits,85.1
+SG0567,Signals,77.3
+SG0567,Digital Systems,80.0
+SG0568,Linear Algebra,85.9
+SG0568,Calculus,83.5
+SG0568,Statistics,87.4
+SG0569,Circuits,76.9
+SG0569,Signals,69.4
+SG0569,Digital Systems,82.1
+SG0570,Linear Algebra,81.2
+SG0570,Calculus,70.4
+SG0570,Statistics,74.0
+SG0571,Linear Algebra,78.9
+SG0571,Calculus,67.3
+SG0571,Statistics,70.7
+SG0572,Programming,87.3
+SG0572,Databases,77.5
+SG0572,Networks,90.3
+SG0573,Programming,62.2
+SG0573,Databases,65.3
+SG0573,Networks,58.9
+SG0574,Circuits,75.8
+SG0574,Signals,83.8
+SG0574,Digital Systems,87.3
+SG0575,Programming,85.9
+SG0575,Databases,92.8
+SG0575,Networks,92.3
+SG0576,Circuits,77.0
+SG0576,Signals,76.5
+SG0576,Digital Systems,80.4
+SG0577,Circuits,78.2
+SG0577,Signals,65.5
+SG0577,Digital Systems,67.3
+SG0578,Programming,90.6
+SG0578,Databases,94.3
+SG0578,Networks,81.4
+SG0579,Circuits,72.1
+SG0579,Signals,84.5
+SG0579,Digital Systems,83.3
+SG0580,Circuits,51.5
+SG0580,Signals,56.7
+SG0580,Digital Systems,53.2
+SG0581,Programming,61.5
+SG0581,Databases,48.0
+SG0581,Networks,51.6
+SG0582,Circuits,50.4
+SG0582,Signals,47.1
+SG0582,Digital Systems,48.9
+SG0583,Programming,71.3
+SG0583,Databases,73.7
+SG0583,Networks,70.9
+SG0584,Linear Algebra,57.7
+SG0584,Calculus,61.8
+SG0584,Statistics,65.3
+SG0585,Programming,62.0
+SG0585,Databases,60.0
+SG0585,Networks,52.1
+SG0586,Linear Algebra,78.6
+SG0586,Calculus,93.5
+SG0586,Statistics,95.2
+SG0587,Linear Algebra,58.0
+SG0587,Calculus,55.5
+SG0587,Statistics,62.6
+SG0588,Circuits,89.9
+SG0588,Signals,76.5
+SG0588,Digital Systems,90.1
+SG0589,Linear Algebra,72.5
+SG0589,Calculus,76.9
+SG0589,Statistics,86.0
+SG0590,Linear Algebra,50.0
+SG0590,Calculus,49.2
+SG0590,Statistics,57.6
+SG0591,Programming,79.7
+SG0591,Databases,81.6
+SG0591,Networks,84.0
+SG0592,Linear Algebra,48.5
+SG0592,Calculus,54.1
+SG0592,Statistics,47.7
+SG0593,Programming,78.0
+SG0593,Databases,72.9
+SG0593,Networks,71.8
+SG0594,Circuits,82.7
+SG0594,Signals,84.3
+SG0594,Digital Systems,86.0
+SG0595,Circuits,95.2
+SG0595,Signals,98.6
+SG0595,Digital Systems,95.6
+SG0596,Circuits,80.3
+SG0596,Signals,85.6
+SG0596,Digital Systems,74.2
+SG0597,Programming,56.0
+SG0597,Databases,63.0
+SG0597,Networks,63.4
+SG0598,Programming,41.3
+SG0598,Databases,39.3
+SG0598,Networks,43.0
+SG0599,Circuits,54.6
+SG0599,Signals,54.9
+SG0599,Digital Systems,63.9
+SG0600,Linear Algebra,90.5
+SG0600,Calculus,76.9
+SG0600,Statistics,85.8

@@ -1,0 +1,1 @@
+"""Synthetic academic data generation."""
