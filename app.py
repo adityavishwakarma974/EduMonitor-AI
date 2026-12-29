@@ -19,86 +19,6 @@ PALETTE = ["#48d6c5", "#b49aff", "#70a5ff", "#f5b84b"]
 px.defaults.color_discrete_sequence = PALETTE
 
 st.set_page_config(page_title="EduMonitor AI", page_icon="🎓", layout="wide")
-st.markdown("""
-<style>
-:root {
-  --ink:#f5f7fc; --muted:#becbda; --paper:#080b11; --line:#344256;
-  --teal:#48d6c5; --violet:#a78bfa; --blue:#70a5ff; --navy:#181b22;
-}
-.stApp, [data-testid="stAppViewContainer"] { background:var(--paper); color:var(--ink); }
-.stApp { color-scheme:dark; }
-[data-testid="stHeader"] { background:#080b11; }
-.block-container { max-width:1500px; padding-top:2rem; padding-bottom:3rem; }
-[data-testid="stMarkdownContainer"] p, [data-testid="stCaptionContainer"],
-[data-testid="stAppViewContainer"] h1, [data-testid="stAppViewContainer"] h2,
-[data-testid="stAppViewContainer"] h3 { color:var(--ink); }
-[data-testid="stSidebar"], [data-testid="stSidebarContent"] {
-  background:linear-gradient(165deg,#0a101a 0%,#101b2a 65%,#0d2024 100%);
-}
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
-[data-testid="stSidebar"] label, [data-testid="stSidebar"] label * { color:#eef6ff !important; }
-[data-testid="stSidebar"] [role="radiogroup"] { gap:5px; }
-[data-testid="stSidebar"] [role="radiogroup"] label {
-  padding:9px 12px; border:1px solid transparent; border-radius:10px;
-}
-[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-  background:#172b2a; border-color:#397d78; font-weight:700;
-}
-[data-testid="stSidebar"] [data-baseweb="select"] > div { background:#171b22 !important; border-color:#303743 !important; }
-[data-testid="stSidebar"] [data-baseweb="select"] *,
-[data-baseweb="popover"] [role="listbox"] * { color:#edf1f7 !important; }
-[data-baseweb="popover"] [role="listbox"] { background:#171b22 !important; }
-.sg-brand { display:flex; align-items:center; gap:12px; margin:4px 0 24px; }
-.sg-mark {
-  display:grid; place-items:center; width:44px; height:44px; flex:none;
-  border-radius:13px; background:linear-gradient(135deg,#41d4c2,#4b96e9);
-  color:#10263e !important; font-weight:900; font-size:19px; letter-spacing:-1px;
-}
-.sg-brand-name { font-size:21px; font-weight:750; line-height:1.2; color:#fff !important; }
-.sg-brand-sub { font-size:12px; color:#a9c5d9 !important; margin-top:3px; }
-.sg-hero {
-  position:relative; overflow:hidden; isolation:isolate; padding:29px 32px;
-  border-radius:20px; margin:0 0 15px;
-  background:linear-gradient(115deg,#11151b 0%,#142126 60%,#19302d 100%); border:1px solid #28343a;
-  box-shadow:0 8px 24px rgba(16,38,62,.14);
-}
-.sg-hero::after, .sg-hero::before {
-  content:""; position:absolute; z-index:-1; border-radius:50%; pointer-events:none;
-  border:1px solid rgba(163,240,226,.25);
-}
-.sg-hero::after { width:240px; height:240px; right:4%; top:-115px; box-shadow:0 0 0 22px rgba(150,234,222,.05),0 0 0 45px rgba(150,234,222,.04); }
-.sg-hero::before { width:140px; height:140px; right:19%; bottom:-110px; }
-.sg-eyebrow { font-size:11px; font-weight:750; letter-spacing:.16em; text-transform:uppercase; }
-.sg-hero .sg-eyebrow { color:#92e6d8 !important; margin-bottom:9px; }
-.sg-hero h1 { color:#fff !important; font-size:clamp(26px,3vw,39px); line-height:1.15; margin:0 !important; letter-spacing:-.035em; }
-.sg-hero p { color:#e0f1f4 !important; font-size:16px; margin:8px 0 0 !important; max-width:75%; }
-.sg-card {
-  min-height:132px; border:1px solid var(--line); background:#111318; border-radius:16px;
-  padding:16px 17px 14px; box-shadow:0 4px 14px rgba(0,0,0,.22);
-  border-top:3px solid var(--accent); margin-bottom:4px;
-}
-.sg-card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-.sg-card-label { color:var(--muted) !important; font-size:13px; font-weight:650; }
-.sg-icon { display:grid; place-items:center; width:30px; height:30px; border-radius:9px; background:var(--tint); color:var(--accent) !important; }
-.sg-icon svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-.sg-card-value { font-size:clamp(23px,2.5vw,36px); font-weight:750; line-height:1.2; letter-spacing:-.04em; color:var(--ink) !important; margin-top:7px; }
-.sg-card-note { color:var(--muted) !important; font-size:12px; margin-top:5px; }
-.sg-section { display:flex; align-items:center; gap:10px; margin:17px 0 9px; color:var(--ink); font-size:20px; font-weight:700; letter-spacing:-.025em; }
-.sg-section::before { content:""; width:4px; height:21px; border-radius:4px; background:var(--teal); }
-.sg-plan { background:#111318; border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:12px; padding:14px 18px; margin:4px 0 10px; }
-.sg-plan strong { color:var(--ink) !important; font-size:16px; }
-.sg-plan p { color:var(--muted) !important; margin:5px 0 0 !important; }
-[data-testid="stPlotlyChart"] { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#111318; box-shadow:0 4px 14px rgba(0,0,0,.2); }
-[data-testid="stDataFrame"] { border:1px solid var(--line); border-radius:12px; overflow:hidden; }
-@media (max-width:700px) {
-  .block-container { padding-left:1rem; padding-right:1rem; }
-  .sg-hero { padding:21px; } .sg-hero p { max-width:100%; }
-  .sg-card { min-height:105px; }
-}
-</style>
-""", unsafe_allow_html=True)
-
 st.markdown("<style>" + (ROOT / "styles" / "dashboard.css").read_text(encoding="utf-8") +
             "</style>", unsafe_allow_html=True)
 
@@ -163,7 +83,7 @@ def overview_hero(view):
         '</div><div class="sg-overview-visual"><div class="sg-risk-panel-title">Risk distribution</div>'
         '<div class="sg-risk-panel-body">'
         '<svg class="sg-ring" viewBox="0 0 96 96" role="img" aria-label="Risk distribution">'
-        '<circle cx="48" cy="48" r="38" fill="none" stroke="#242a33" stroke-width="8"/>'
+        '<circle cx="48" cy="48" r="38" fill="none" stroke="#263b53" stroke-width="8"/>'
         + "".join(arcs) +
         f'<text x="48" y="47" text-anchor="middle" class="sg-ring-text">{high_share:.0%}</text>'
         '<text x="48" y="59" text-anchor="middle" class="sg-ring-sub">HIGH RISK</text></svg>'
@@ -215,18 +135,18 @@ def card_row(items):
 
 def render_chart(fig, **kwargs):
     fig.update_layout(
-        template="plotly_dark", paper_bgcolor="#121b28", plot_bgcolor="#121b28",
-        font=dict(family="Arial, sans-serif", color="#f5f7fc", size=13),
-        title=dict(font=dict(color="#f5f7fc", size=18), x=.04, xanchor="left", y=.96),
-        legend=dict(font=dict(color="#d6e0ed"), bgcolor="#121b28"),
-        hoverlabel=dict(bgcolor="#1b2839", font_color="#f5f7fc"),
+        template="plotly_dark", paper_bgcolor="#101c2c", plot_bgcolor="#101c2c",
+        font=dict(family="Segoe UI, Arial, sans-serif", color="#edf4ff", size=13),
+        title=dict(font=dict(color="#edf4ff", size=18), x=.04, xanchor="left", y=.96),
+        legend=dict(font=dict(color="#c4d4e6"), bgcolor="#101c2c"),
+        hoverlabel=dict(bgcolor="#1b3047", font_color="#edf4ff"),
         margin=dict(l=24, r=24, t=60, b=40),
     )
-    fig.update_xaxes(gridcolor="#2d3c50", linecolor="#52647b",
-                     tickfont=dict(color="#c0cddd"), title_font=dict(color="#e0e8f3"), automargin=True)
-    fig.update_yaxes(gridcolor="#2d3c50", linecolor="#52647b",
-                     tickfont=dict(color="#c0cddd"), title_font=dict(color="#e0e8f3"), automargin=True)
-    st.plotly_chart(fig, theme=None, **kwargs)
+    fig.update_xaxes(gridcolor="#263b53", linecolor="#39516a",
+                     tickfont=dict(color="#b8cbe0"), title_font=dict(color="#d7e5f5"), automargin=True)
+    fig.update_yaxes(gridcolor="#263b53", linecolor="#39516a",
+                     tickfont=dict(color="#b8cbe0"), title_font=dict(color="#d7e5f5"), automargin=True)
+    st.plotly_chart(fig, theme=None, config={"displaylogo": False, "responsive": True}, **kwargs)
 
 def tables():
     with sqlite3.connect(DB) as con:
