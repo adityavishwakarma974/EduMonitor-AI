@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 DB = ROOT / "database" / "studentguard.sqlite"
 MODEL = ROOT / "models" / "bundle.joblib"
 RISK_COLORS = {"High": "#ff7085", "Medium": "#f5b84b", "Low": "#49d6ad"}
-PALETTE = ["#48d6c5", "#a78bfa", "#70a5ff", "#f5b84b"]
+PALETTE = ["#48d6c5", "#b49aff", "#70a5ff", "#f5b84b"]
 px.defaults.color_discrete_sequence = PALETTE
 
 st.set_page_config(page_title="EduMonitor AI", page_icon="🎓", layout="wide")
@@ -33,7 +33,7 @@ st.markdown("""
 [data-testid="stAppViewContainer"] h1, [data-testid="stAppViewContainer"] h2,
 [data-testid="stAppViewContainer"] h3 { color:var(--ink); }
 [data-testid="stSidebar"], [data-testid="stSidebarContent"] {
-  background:linear-gradient(165deg,#0c0e12 0%,#11141a 70%,#10191a 100%);
+  background:linear-gradient(165deg,#0c0e15 0%,#151827 52%,#102321 100%);
 }
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"],
@@ -214,16 +214,16 @@ def card_row(items):
 
 def render_chart(fig, **kwargs):
     fig.update_layout(
-        template="plotly_dark", paper_bgcolor="#111318", plot_bgcolor="#111318",
+        template="plotly_dark", paper_bgcolor="#121722", plot_bgcolor="#121722",
         font=dict(family="Arial, sans-serif", color="#edf1f7", size=13),
         title_font=dict(color="#edf1f7", size=19),
-        legend=dict(font=dict(color="#c4ccda"), bgcolor="#111318"),
+        legend=dict(font=dict(color="#c4ccda"), bgcolor="#121722"),
         hoverlabel=dict(bgcolor="#171b22", font_color="#edf1f7"),
         margin=dict(l=24, r=24, t=60, b=40),
     )
-    fig.update_xaxes(gridcolor="#242832", linecolor="#303743",
+    fig.update_xaxes(gridcolor="#273044", linecolor="#36445a",
                      tickfont=dict(color="#aab4c5"), title_font=dict(color="#c4ccda"), automargin=True)
-    fig.update_yaxes(gridcolor="#242832", linecolor="#303743",
+    fig.update_yaxes(gridcolor="#273044", linecolor="#36445a",
                      tickfont=dict(color="#aab4c5"), title_font=dict(color="#c4ccda"), automargin=True)
     st.plotly_chart(fig, theme=None, **kwargs)
 
