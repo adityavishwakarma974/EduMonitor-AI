@@ -29,7 +29,7 @@ It aims to support teachers and institutions in making data-driven academic deci
 
 Experience the project here:
 
-👉 https://studentguard1.streamlit.app/
+-- https://studentguard1.streamlit.app/ --
 
 ## ✨ Key Features
 
