@@ -22,18 +22,18 @@ st.set_page_config(page_title="EduMonitor AI", page_icon="🎓", layout="wide")
 st.markdown("""
 <style>
 :root {
-  --ink:#edf1f7; --muted:#aab4c5; --paper:#08090b; --line:#242832;
+  --ink:#f5f7fc; --muted:#becbda; --paper:#080b11; --line:#344256;
   --teal:#48d6c5; --violet:#a78bfa; --blue:#70a5ff; --navy:#181b22;
 }
 .stApp, [data-testid="stAppViewContainer"] { background:var(--paper); color:var(--ink); }
 .stApp { color-scheme:dark; }
-[data-testid="stHeader"] { background:#08090b; }
+[data-testid="stHeader"] { background:#080b11; }
 .block-container { max-width:1500px; padding-top:2rem; padding-bottom:3rem; }
 [data-testid="stMarkdownContainer"] p, [data-testid="stCaptionContainer"],
 [data-testid="stAppViewContainer"] h1, [data-testid="stAppViewContainer"] h2,
 [data-testid="stAppViewContainer"] h3 { color:var(--ink); }
 [data-testid="stSidebar"], [data-testid="stSidebarContent"] {
-  background:linear-gradient(165deg,#0c0e15 0%,#151827 52%,#102321 100%);
+  background:linear-gradient(165deg,#0a101a 0%,#101b2a 65%,#0d2024 100%);
 }
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"],
@@ -215,17 +215,17 @@ def card_row(items):
 
 def render_chart(fig, **kwargs):
     fig.update_layout(
-        template="plotly_dark", paper_bgcolor="#141c28", plot_bgcolor="#141c28",
-        font=dict(family="Arial, sans-serif", color="#edf1f7", size=13),
-        title=dict(font=dict(color="#edf1f7", size=18), x=.04, xanchor="left", y=.96),
-        legend=dict(font=dict(color="#c4ccda"), bgcolor="#141c28"),
-        hoverlabel=dict(bgcolor="#171b22", font_color="#edf1f7"),
+        template="plotly_dark", paper_bgcolor="#121b28", plot_bgcolor="#121b28",
+        font=dict(family="Arial, sans-serif", color="#f5f7fc", size=13),
+        title=dict(font=dict(color="#f5f7fc", size=18), x=.04, xanchor="left", y=.96),
+        legend=dict(font=dict(color="#d6e0ed"), bgcolor="#121b28"),
+        hoverlabel=dict(bgcolor="#1b2839", font_color="#f5f7fc"),
         margin=dict(l=24, r=24, t=60, b=40),
     )
-    fig.update_xaxes(gridcolor="#273044", linecolor="#36445a",
-                     tickfont=dict(color="#aab4c5"), title_font=dict(color="#c4ccda"), automargin=True)
-    fig.update_yaxes(gridcolor="#273044", linecolor="#36445a",
-                     tickfont=dict(color="#aab4c5"), title_font=dict(color="#c4ccda"), automargin=True)
+    fig.update_xaxes(gridcolor="#2d3c50", linecolor="#52647b",
+                     tickfont=dict(color="#c0cddd"), title_font=dict(color="#e0e8f3"), automargin=True)
+    fig.update_yaxes(gridcolor="#2d3c50", linecolor="#52647b",
+                     tickfont=dict(color="#c0cddd"), title_font=dict(color="#e0e8f3"), automargin=True)
     st.plotly_chart(fig, theme=None, **kwargs)
 
 def tables():
