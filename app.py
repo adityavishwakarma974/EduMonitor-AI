@@ -22,18 +22,18 @@ st.set_page_config(page_title="EduMonitor AI", page_icon="🎓", layout="wide")
 st.markdown("""
 <style>
 :root {
-  --ink:#edf1f7; --muted:#aab4c5; --paper:#101216; --line:#303641;
+  --ink:#edf1f7; --muted:#aab4c5; --paper:#08090b; --line:#242832;
   --teal:#48d6c5; --violet:#a78bfa; --blue:#70a5ff; --navy:#181b22;
 }
 .stApp, [data-testid="stAppViewContainer"] { background:var(--paper); color:var(--ink); }
 .stApp { color-scheme:dark; }
-[data-testid="stHeader"] { background:#101216; }
+[data-testid="stHeader"] { background:#08090b; }
 .block-container { max-width:1500px; padding-top:2rem; padding-bottom:3rem; }
 [data-testid="stMarkdownContainer"] p, [data-testid="stCaptionContainer"],
 [data-testid="stAppViewContainer"] h1, [data-testid="stAppViewContainer"] h2,
 [data-testid="stAppViewContainer"] h3 { color:var(--ink); }
 [data-testid="stSidebar"], [data-testid="stSidebarContent"] {
-  background:linear-gradient(165deg,#171a20 0%,#1c2029 70%,#18282b 100%);
+  background:linear-gradient(165deg,#0c0e12 0%,#11141a 70%,#10191a 100%);
 }
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"],
@@ -43,12 +43,12 @@ st.markdown("""
   padding:9px 12px; border:1px solid transparent; border-radius:10px;
 }
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-  background:#233b3e; border-color:#397d78; font-weight:700;
+  background:#172b2a; border-color:#397d78; font-weight:700;
 }
-[data-testid="stSidebar"] [data-baseweb="select"] > div { background:#242933 !important; border-color:#414a59 !important; }
+[data-testid="stSidebar"] [data-baseweb="select"] > div { background:#171b22 !important; border-color:#303743 !important; }
 [data-testid="stSidebar"] [data-baseweb="select"] *,
 [data-baseweb="popover"] [role="listbox"] * { color:#edf1f7 !important; }
-[data-baseweb="popover"] [role="listbox"] { background:#242933 !important; }
+[data-baseweb="popover"] [role="listbox"] { background:#171b22 !important; }
 .sg-brand { display:flex; align-items:center; gap:12px; margin:4px 0 24px; }
 .sg-mark {
   display:grid; place-items:center; width:44px; height:44px; flex:none;
@@ -60,7 +60,7 @@ st.markdown("""
 .sg-hero {
   position:relative; overflow:hidden; isolation:isolate; padding:29px 32px;
   border-radius:20px; margin:0 0 15px;
-  background:linear-gradient(115deg,#1b202a 0%,#20323a 60%,#24433f 100%); border:1px solid #34434b;
+  background:linear-gradient(115deg,#11151b 0%,#142126 60%,#19302d 100%); border:1px solid #28343a;
   box-shadow:0 8px 24px rgba(16,38,62,.14);
 }
 .sg-hero::after, .sg-hero::before {
@@ -74,7 +74,7 @@ st.markdown("""
 .sg-hero h1 { color:#fff !important; font-size:clamp(26px,3vw,39px); line-height:1.15; margin:0 !important; letter-spacing:-.035em; }
 .sg-hero p { color:#e0f1f4 !important; font-size:16px; margin:8px 0 0 !important; max-width:75%; }
 .sg-card {
-  min-height:132px; border:1px solid var(--line); background:#1b1f27; border-radius:16px;
+  min-height:132px; border:1px solid var(--line); background:#111318; border-radius:16px;
   padding:16px 17px 14px; box-shadow:0 4px 14px rgba(0,0,0,.22);
   border-top:3px solid var(--accent); margin-bottom:4px;
 }
@@ -86,10 +86,10 @@ st.markdown("""
 .sg-card-note { color:var(--muted) !important; font-size:12px; margin-top:5px; }
 .sg-section { display:flex; align-items:center; gap:10px; margin:17px 0 9px; color:var(--ink); font-size:20px; font-weight:700; letter-spacing:-.025em; }
 .sg-section::before { content:""; width:4px; height:21px; border-radius:4px; background:var(--teal); }
-.sg-plan { background:#1b1f27; border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:12px; padding:14px 18px; margin:4px 0 10px; }
+.sg-plan { background:#111318; border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:12px; padding:14px 18px; margin:4px 0 10px; }
 .sg-plan strong { color:var(--ink) !important; font-size:16px; }
 .sg-plan p { color:var(--muted) !important; margin:5px 0 0 !important; }
-[data-testid="stPlotlyChart"] { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#1b1f27; box-shadow:0 4px 14px rgba(0,0,0,.2); }
+[data-testid="stPlotlyChart"] { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#111318; box-shadow:0 4px 14px rgba(0,0,0,.2); }
 [data-testid="stDataFrame"] { border:1px solid var(--line); border-radius:12px; overflow:hidden; }
 @media (max-width:700px) {
   .block-container { padding-left:1rem; padding-right:1rem; }
@@ -162,7 +162,7 @@ def overview_hero(view):
         '<p>Academic performance, risk signals and students awaiting attention.</p>'
         '</div><div class="sg-overview-visual">'
         '<svg class="sg-ring" viewBox="0 0 96 96" role="img" aria-label="Risk distribution">'
-        '<circle cx="48" cy="48" r="38" fill="none" stroke="#303846" stroke-width="8"/>'
+        '<circle cx="48" cy="48" r="38" fill="none" stroke="#242a33" stroke-width="8"/>'
         + "".join(arcs) +
         f'<text x="48" y="47" text-anchor="middle" class="sg-ring-text">{high_share:.0%}</text>'
         '<text x="48" y="59" text-anchor="middle" class="sg-ring-sub">HIGH RISK</text></svg>'
@@ -214,16 +214,16 @@ def card_row(items):
 
 def render_chart(fig, **kwargs):
     fig.update_layout(
-        template="plotly_dark", paper_bgcolor="#1b1f27", plot_bgcolor="#1b1f27",
+        template="plotly_dark", paper_bgcolor="#111318", plot_bgcolor="#111318",
         font=dict(family="Arial, sans-serif", color="#edf1f7", size=13),
         title_font=dict(color="#edf1f7", size=19),
-        legend=dict(font=dict(color="#c4ccda"), bgcolor="#1b1f27"),
-        hoverlabel=dict(bgcolor="#242933", font_color="#edf1f7"),
+        legend=dict(font=dict(color="#c4ccda"), bgcolor="#111318"),
+        hoverlabel=dict(bgcolor="#171b22", font_color="#edf1f7"),
         margin=dict(l=24, r=24, t=60, b=40),
     )
-    fig.update_xaxes(gridcolor="#303641", linecolor="#414a59",
+    fig.update_xaxes(gridcolor="#242832", linecolor="#303743",
                      tickfont=dict(color="#aab4c5"), title_font=dict(color="#c4ccda"), automargin=True)
-    fig.update_yaxes(gridcolor="#303641", linecolor="#414a59",
+    fig.update_yaxes(gridcolor="#242832", linecolor="#303743",
                      tickfont=dict(color="#aab4c5"), title_font=dict(color="#c4ccda"), automargin=True)
     st.plotly_chart(fig, theme=None, **kwargs)
 
@@ -429,7 +429,7 @@ else:
                 for r in top.itertuples()))
         render_chart(px.bar(e, x="High_Risk_Impact", y="Feature", orientation="h",
                             color="High_Risk_Impact", color_continuous_midpoint=0,
-                            color_continuous_scale=["#49d6ad","#303641","#ff7085"],
+                            color_continuous_scale=["#49d6ad","#242832","#ff7085"],
                             title="Feature impact on high-risk probability"), width="stretch")
         render_chart(px.bar(e, x="Marks_Impact", y="Feature", orientation="h",
                             title="Feature impact on predicted marks"), width="stretch")
