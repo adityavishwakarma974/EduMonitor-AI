@@ -1,12 +1,15 @@
-"""StudentGuard AI academic analytics dashboard for synthetic data."""
+"""EduMonitor AI teacher-facing academic monitoring dashboard."""
 from html import escape
 from pathlib import Path
+from datetime import date, timedelta
+import json
 import sqlite3
 
 import joblib
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from monitoring import service as monitoring
 
 ROOT = Path(__file__).resolve().parent
 DB = ROOT / "database" / "studentguard.sqlite"
@@ -15,7 +18,7 @@ RISK_COLORS = {"High": "#b4233c", "Medium": "#995b00", "Low": "#147d64"}
 PALETTE = ["#087f8c", "#7054c4", "#3867d6", "#d17b25"]
 px.defaults.color_discrete_sequence = PALETTE
 
-st.set_page_config(page_title="StudentGuard AI", page_icon="🎓", layout="wide")
+st.set_page_config(page_title="EduMonitor AI", page_icon="🎓", layout="wide")
 st.markdown("""
 <style>
 :root {
@@ -145,7 +148,6 @@ def render_chart(fig, **kwargs):
                      tickfont=dict(color="#50657b"), title_font=dict(color="#344d65"), automargin=True)
     st.plotly_chart(fig, theme=None, **kwargs)
 
-@st.cache_data
 def tables():
     with sqlite3.connect(DB) as con:
         return {name: pd.read_sql_query(f"SELECT * FROM {name}", con) for name in
@@ -165,12 +167,24 @@ if summary.empty:
     st.warning("No predictions yet. Run python run.py all first.")
     st.stop()
 
+monitoring.sync_alerts()
+observations = monitoring.read_table("Monitoring_Observations")
+alerts = monitoring.read_table("Monitoring_Alerts")
+plans = monitoring.read_table("Teacher_Plans")
+if not observations.empty:
+    latest = observations.sort_values("Observed_On").drop_duplicates("Student_ID", keep="last")
+    for obs in latest.itertuples():
+        values = json.loads(obs.Features_JSON)
+        for feature in ["Attendance_Percentage", "Internal_Marks", "Quiz_Average"]:
+            summary.loc[summary.Student_ID == obs.Student_ID, feature] = values[feature]
+
 st.sidebar.markdown(
-    '<div class="sg-brand"><span class="sg-mark">SG</span><div>'
-    '<div class="sg-brand-name">StudentGuard AI</div>'
+    '<div class="sg-brand"><span class="sg-mark">EM</span><div>'
+    '<div class="sg-brand-name">EduMonitor AI</div>'
     '<div class="sg-brand-sub">Academic analytics</div></div></div>', unsafe_allow_html=True)
 page = st.sidebar.radio("Navigation", ["Overview", "Student profile", "Risk insights",
-                                      "Improvement plans", "What-if simulator"])
+                                      "Improvement plans", "What-if simulator",
+                                      "Early warnings", "Model evaluation"])
 st.sidebar.divider()
 st.sidebar.caption("University demo · Synthetic data")
 
@@ -207,6 +221,58 @@ if page == "Overview":
     st.dataframe(view[view.Risk != "Low"].sort_values("High_Risk_Probability", ascending=False)
                  [["Student_ID","Student_Name","Department","Risk","Predicted_Marks","High_Risk_Probability"]],
                  width="stretch", hide_index=True)
+    st.caption("Open Early warnings to review and resolve alerts.")
+elif page == "Early warnings":
+    header("Early warnings", "Review academic signals and record follow-up decisions.")
+    active = alerts[alerts.Status.isin(["New", "Reviewed"])].copy()
+    card_row([("New alerts", int((active.Status == "New").sum()), "risk", "Awaiting review"),
+              ("Reviewed", int((active.Status == "Reviewed").sum()), "students", "Awaiting resolution"),
+              ("High priority", int((active.Priority == "High").sum()), "risk", "Open alerts")])
+    section("Teacher action queue")
+    if active.empty:
+        st.info("No open alerts.")
+    else:
+        active["Order"] = active.Priority.map({"High": 0, "Review": 1})
+        active = active.sort_values(["Order", "Created_At"])
+        st.dataframe(active[["Student_ID","Priority","Reason","Status","Created_At"]],
+                     hide_index=True, width="stretch")
+        aid = st.selectbox("Select alert", active.Alert_ID.tolist(),
+            format_func=lambda x: f"#{x} · {active.loc[active.Alert_ID == x, 'Student_ID'].iloc[0]}")
+        a, b = st.columns(2)
+        if a.button("Mark reviewed"):
+            monitoring.update_alert(aid, "Reviewed")
+            st.rerun()
+        if b.button("Resolve alert"):
+            monitoring.update_alert(aid, "Resolved")
+            st.rerun()
+    st.caption("Alerts support teacher review. Academic indicators and model estimates can be wrong.")
+elif page == "Model evaluation":
+    header("Model evaluation", "Inspect validation results and held-out synthetic performance.")
+    metrics_file = ROOT / "reports" / "model_metrics.json"
+    if not metrics_file.exists():
+        st.info("Run python run.py train to create evaluation results.")
+    else:
+        metrics = json.loads(metrics_file.read_text(encoding="utf-8"))
+        selection = metrics["selection"]
+        st.write("Selected models", selection["regression"], "·", selection["classification"])
+        st.dataframe(pd.DataFrame(metrics["regression"]).T, width="stretch")
+        st.dataframe(pd.DataFrame(metrics["classification"]).T, width="stretch")
+        if "holdout" in metrics:
+            h = metrics["holdout"]
+            section("Held-out results")
+            card_row([("Marks MAE", f"{h['regression']['mae']:.2f}", "marks", "Marks out of 100"),
+                      ("High-risk recall", f"{h['tuned_risk']['high_risk_recall']:.1%}", "risk", "Threshold policy"),
+                      ("High-risk precision", f"{h['tuned_risk']['high_risk_precision']:.1%}", "default", "Threshold policy")])
+            st.write("High-risk threshold", selection["high_risk_threshold"])
+            st.write("Previous marks baseline MAE", round(h["previous_marks_baseline_mae"], 2))
+            for title, key in [("Default decision", "default_risk"), ("Threshold decision", "tuned_risk")]:
+                section(title)
+                m = h[key]
+                st.dataframe(pd.DataFrame(m["confusion_matrix"], index=m["labels"], columns=m["labels"]))
+                st.caption("Rows are actual classes. Columns are predicted classes.")
+            st.caption(f"Test students: {metrics['evaluation']['test_count']}. Synthetic student holdout; results do not establish real-world accuracy.")
+        else:
+            st.info("Retrain to generate threshold and baseline comparisons.")
 else:
     sid = st.sidebar.selectbox("Select student", summary.Student_ID.tolist(),
         format_func=lambda x: f"{x} · {summary.loc[summary.Student_ID == x, 'Student_Name'].iloc[0]}")
@@ -232,6 +298,34 @@ else:
                                 range_y=[0,100], barmode="group", title="Subject assessments"), width="stretch")
         section("Assessment records")
         st.dataframe(m, width="stretch", hide_index=True)
+        section("Progress tracking")
+        history = observations[observations.Student_ID == sid].sort_values("Observed_On")
+        if history.empty:
+            st.caption("No dated teacher follow-ups yet. Add one below to update the prediction.")
+        else:
+            points = []
+            for obs in history.itertuples():
+                values = json.loads(obs.Features_JSON)
+                points.append({"Date": obs.Observed_On, "Attendance": values["Attendance_Percentage"],
+                               "Internal marks": values["Internal_Marks"], "Quiz": values["Quiz_Average"]})
+            timeline = pd.DataFrame(points)
+            render_chart(px.line(timeline, x="Date", y=["Attendance","Internal marks","Quiz"],
+                                 markers=True, range_y=[0,100], title="Recorded follow-ups"), width="stretch")
+            st.dataframe(timeline, hide_index=True, width="stretch")
+        with st.form("record_followup"):
+            st.subheader("Record academic follow-up")
+            observed = st.date_input("Observation date", value=date.today(), max_value=date.today())
+            att = st.number_input("Current attendance (%)", 0.0, 100.0, float(student.Attendance_Percentage))
+            marks = st.number_input("Current internal marks", 0.0, 100.0, float(student.Internal_Marks))
+            quiz = st.number_input("Current quiz average", 0.0, 100.0, float(student.Quiz_Average))
+            submitted = st.form_submit_button("Save and update prediction")
+        if submitted:
+            try:
+                monitoring.record_observation(sid, observed, att, marks, quiz)
+                st.success("Follow-up saved and prediction updated.")
+                st.rerun()
+            except (ValueError, KeyError) as exc:
+                st.error(str(exc))
     elif page == "Risk insights":
         header("AI risk insights", "Explore the model factors behind this synthetic student's prediction.")
         card_row([("High-risk probability", f"{student.High_Risk_Probability:.1%}", "risk", "Model estimate"),
@@ -239,6 +333,14 @@ else:
                   ("Risk category", student.Risk, "default", "Predicted category")])
         section("Prediction explanations")
         e = data["Explanations"].query("Prediction_ID == @pid").copy().sort_values("High_Risk_Impact")
+        if not e.empty:
+            baseline = float(student.High_Risk_Probability - e.High_Risk_Impact.sum())
+            st.write(f"SHAP reference probability: {baseline:.1%}. "
+                     "Positive contributions increase the model's high-risk estimate.")
+            top = e.iloc[e.High_Risk_Impact.abs().argsort()[::-1][:3]]
+            st.caption("Largest influences: " + ", ".join(
+                f"{r.Feature.replace('_', ' ')} ({r.High_Risk_Impact * 100:+.1f} percentage points)"
+                for r in top.itertuples()))
         render_chart(px.bar(e, x="High_Risk_Impact", y="Feature", orientation="h",
                             color="High_Risk_Impact", color_continuous_midpoint=0,
                             color_continuous_scale=["#147d64","#e4ebf2","#b4233c"],
@@ -253,6 +355,35 @@ else:
         for r in rec.itertuples():
             st.markdown(f'<div class="sg-plan"><strong>{escape(str(r.Reason))}</strong>'
                         f'<p>{escape(str(r.Recommendation))}</p></div>', unsafe_allow_html=True)
+        section("Teacher action plans")
+        with st.form("new_plan"):
+            action = st.text_area("Action", value=str(rec.iloc[0].Recommendation) if not rec.empty else "")
+            target = st.text_input("Measurable target", placeholder="e.g. Complete two practice quizzes")
+            start = st.date_input("Start date", value=date.today())
+            review = st.date_input("Review date", value=date.today() + timedelta(days=14))
+            create = st.form_submit_button("Save plan")
+        if create:
+            try:
+                monitoring.add_plan(sid, action, target, start, review, float(student.Internal_Marks))
+                st.rerun()
+            except ValueError as exc:
+                st.error(str(exc))
+        mine = plans[plans.Student_ID == sid]
+        if not mine.empty:
+            st.dataframe(mine, hide_index=True, width="stretch")
+            plan_id = st.selectbox("Plan to update", mine.Plan_ID.tolist())
+            selected = mine.loc[mine.Plan_ID == plan_id].iloc[0]
+            with st.form("update_plan"):
+                statuses = ["Planned","In progress","Completed"]
+                status = st.selectbox("Status", statuses, index=statuses.index(selected.Status))
+                after = st.number_input("Follow-up marks", 0.0, 100.0, float(student.Internal_Marks))
+                outcome = st.text_area("Outcome notes")
+                update = st.form_submit_button("Save review")
+            if update:
+                monitoring.update_plan(plan_id, status, after, outcome)
+                st.rerun()
+        else:
+            st.caption("No teacher-created plans yet.")
         section("Intervention history")
         st.dataframe(data["Interventions"].query("Student_ID == @sid"), width="stretch", hide_index=True)
         section("Teacher feedback")
@@ -271,14 +402,19 @@ else:
         row["Attendance_Change"] = (float(attendance_rows.Attendance_Percentage.iloc[-1] -
                                           attendance_rows.Attendance_Percentage.iloc[0])
                                     if len(attendance_rows) else 0.0)
+        student_observations = observations[observations.Student_ID == sid].sort_values("Observed_On")
+        if not student_observations.empty:
+            row["Attendance_Change"] = json.loads(student_observations.iloc[-1].Features_JSON)["Attendance_Change"]
         try:
             result = simulate(model(), row, {"Attendance_Percentage": attendance, "Internal_Marks": internal})
             section("Simulated results")
             card_row([
+                ("Current marks", f"{student.Predicted_Marks:.1f}", "marks", "Current model estimate"),
                 ("Simulated marks", f"{result['simulated_marks']:.1f}", "marks", "Out of 100"),
                 ("Simulated risk", result["simulated_risk"], "default", "Scenario category"),
                 ("High-risk probability", f"{result['simulated_high_risk_probability']:.1%}", "risk", "Scenario estimate"),
             ])
+            st.write(f"Estimated change: {result['simulated_marks'] - student.Predicted_Marks:+.1f} marks")
         except Exception as exc:
             st.error(f"Model could not run: {exc}")
         st.caption("This is a model simulation. Changing an input does not guarantee an academic outcome.")

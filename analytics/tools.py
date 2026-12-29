@@ -1,6 +1,7 @@
 """Academic trend, weakness and what-if helpers."""
 import numpy as np
 from preprocessing.prepare import FEATURES
+from machine_learning.decision import risk_from_probabilities
 
 def decline(previous, current, threshold=8):
     return float(previous)-float(current) >= threshold
@@ -23,5 +24,6 @@ def simulate(bundle, row, changes):
     x = pd.DataFrame([scenario], columns=FEATURES)
     p = bundle["cls"].predict_proba(x)[0]
     return {"simulated_marks": float(np.clip(bundle["reg"].predict(x)[0],0,100)),
-            "simulated_risk": str(bundle["cls"].classes_[np.argmax(p)]),
+            "simulated_risk": str(risk_from_probabilities(p.reshape(1, -1), bundle["cls"].classes_,
+                                                         bundle.get("high_risk_threshold"))[0]),
             "simulated_high_risk_probability": float(p[list(bundle["cls"].classes_).index("High")])}

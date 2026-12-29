@@ -1,23 +1,33 @@
 """Run predictions, explanations and recommendations and export report data."""
 from datetime import datetime, timezone, timedelta
 import joblib
+import json
 import numpy as np
 import pandas as pd
 from preprocessing.prepare import ROOT, FEATURES, load_inputs
 from database.store import connect, import_generated, export_reports
 from explainability.explain import explain, explanation_rows, save_plots
 from recommendation.engine import recommend
+from machine_learning.decision import risk_from_probabilities
 
 def predict():
     import_generated()
     bundle = joblib.load(ROOT/"models"/"bundle.joblib")
     frame = load_inputs()
+    from monitoring.service import read_table
+    observations = read_table("Monitoring_Observations")
+    if not observations.empty:
+        latest = observations.sort_values("Observed_On").drop_duplicates("Student_ID", keep="last")
+        for obs in latest.itertuples():
+            values = json.loads(obs.Features_JSON)
+            for feature in FEATURES:
+                frame.loc[frame.Student_ID == obs.Student_ID, feature] = values[feature]
     # Missing inputs are imputed by the trained pipelines. Explanations use those same values.
     clean = frame.copy()
     clean[FEATURES] = bundle["reg"].steps[0][1].transform(frame[FEATURES])
     marks = np.clip(bundle["reg"].predict(frame[FEATURES]), 0, 100)
     probs = bundle["cls"].predict_proba(frame[FEATURES])
-    risks = bundle["cls"].predict(frame[FEATURES])
+    risks = risk_from_probabilities(probs, bundle["cls"].classes_, bundle.get("high_risk_threshold"))
     hi = list(bundle["cls"].classes_).index("High")
     reg_exp, risk_exp = explain(bundle, clean)
     rows = explanation_rows(clean, reg_exp, risk_exp)
@@ -52,6 +62,8 @@ def predict():
                     (sid,"Synthetic mentoring and practice plan",date,status,before,after))
                 con.execute("INSERT INTO Teacher_Feedback (Student_ID,Feedback_Date,Feedback) VALUES (?,?,?)",
                             (sid,run_date,"Synthetic feedback: review practice exercises at the next meeting."))
+    from monitoring.service import sync_alerts
+    sync_alerts()
     return export_reports()
 
 if __name__ == "__main__":

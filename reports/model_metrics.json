@@ -3,30 +3,49 @@
     "Linear Regression": {
       "cv_mae": 5.934060025674326,
       "mae": 5.5958659350641975,
-      "rmse": 7.139742664155772,
-      "r2": 0.6363921172499748
+      "rmse": 7.139742664155773,
+      "r2": 0.6363921172499747
     },
     "Random Forest": {
-      "cv_mae": 6.304176107629769,
-      "mae": 6.089583422187923,
-      "rmse": 7.836152665022906,
-      "r2": 0.5620001630620999
+      "cv_mae": 6.304176107629769
     },
     "Gradient Boosting": {
-      "cv_mae": 6.270482864664689,
-      "mae": 5.778948358989796,
-      "rmse": 7.536716345488725,
-      "r2": 0.5948344489132571
+      "cv_mae": 6.270482864664689
     }
   },
   "classification": {
     "Logistic Regression": {
-      "cv_macro_f1": 0.6773977894341692,
-      "accuracy": 0.725,
-      "precision_macro": 0.6517241379310345,
-      "recall_macro": 0.5528857870831949,
-      "f1_macro": 0.5568790207214384,
-      "high_risk_recall": 0.1,
+      "cv_macro_f1": 0.6773977894341692
+    },
+    "Weighted Logistic Regression": {
+      "cv_macro_f1": 0.6835131987258712
+    },
+    "Decision Tree": {
+      "cv_macro_f1": 0.5603727247353221
+    },
+    "Random Forest": {
+      "cv_macro_f1": 0.6321682515369318
+    },
+    "Gradient Boosting": {
+      "cv_macro_f1": 0.6089732370340041
+    }
+  },
+  "holdout": {
+    "regression": {
+      "mae": 5.5958659350641975,
+      "rmse": 7.139742664155773,
+      "r2": 0.6363921172499747
+    },
+    "default_risk": {
+      "accuracy": 0.7166666666666667,
+      "precision_macro": 0.6370370370370371,
+      "recall_macro": 0.6267419962335217,
+      "f1_macro": 0.6314806624404147,
+      "high_risk_precision": 0.4444444444444444,
+      "high_risk_recall": 0.4,
+      "high_risk_support": 10,
+      "high_risk_average_precision": 0.6132756132756133,
+      "high_risk_brier": 0.05050091883490116,
       "labels": [
         "High",
         "Medium",
@@ -34,13 +53,13 @@
       ],
       "confusion_matrix": [
         [
-          1,
-          9,
+          4,
+          6,
           0
         ],
         [
-          1,
-          38,
+          5,
+          34,
           12
         ],
         [
@@ -50,13 +69,16 @@
         ]
       ]
     },
-    "Decision Tree": {
-      "cv_macro_f1": 0.5603727247353221,
-      "accuracy": 0.6666666666666666,
-      "precision_macro": 0.44642857142857145,
-      "recall_macro": 0.48299545807023375,
-      "f1_macro": 0.4639701751698075,
-      "high_risk_recall": 0.0,
+    "tuned_risk": {
+      "accuracy": 0.7583333333333333,
+      "precision_macro": 0.7273291925465838,
+      "recall_macro": 0.7934086629001884,
+      "f1_macro": 0.7525845389702273,
+      "high_risk_precision": 0.6428571428571429,
+      "high_risk_recall": 0.9,
+      "high_risk_support": 10,
+      "high_risk_average_precision": 0.6132756132756133,
+      "high_risk_brier": 0.05050091883490116,
       "labels": [
         "High",
         "Medium",
@@ -64,74 +86,14 @@
       ],
       "confusion_matrix": [
         [
-          0,
-          7,
-          3
-        ],
-        [
-          1,
-          35,
-          15
-        ],
-        [
-          0,
-          14,
-          45
-        ]
-      ]
-    },
-    "Random Forest": {
-      "cv_macro_f1": 0.6321682515369318,
-      "accuracy": 0.725,
-      "precision_macro": 0.48516870596959577,
-      "recall_macro": 0.5269746316605738,
-      "f1_macro": 0.5037944683962383,
-      "high_risk_recall": 0.0,
-      "labels": [
-        "High",
-        "Medium",
-        "Low"
-      ],
-      "confusion_matrix": [
-        [
-          0,
-          10,
-          0
-        ],
-        [
-          0,
-          40,
-          11
-        ],
-        [
-          0,
-          12,
-          47
-        ]
-      ]
-    },
-    "Gradient Boosting": {
-      "cv_macro_f1": 0.6089732370340041,
-      "accuracy": 0.7166666666666667,
-      "precision_macro": 0.6453360176397277,
-      "recall_macro": 0.5463498393707765,
-      "f1_macro": 0.5506172839506173,
-      "high_risk_recall": 0.1,
-      "labels": [
-        "High",
-        "Medium",
-        "Low"
-      ],
-      "confusion_matrix": [
-        [
-          1,
           9,
+          1,
           0
         ],
         [
-          1,
-          37,
-          13
+          5,
+          34,
+          12
         ],
         [
           0,
@@ -139,11 +101,21 @@
           48
         ]
       ]
-    }
+    },
+    "previous_marks_baseline_mae": 9.268333333333336
   },
   "selection": {
     "regression": "Linear Regression",
-    "classification": "Logistic Regression",
-    "basis": "training cross-validation"
+    "classification": "Weighted Logistic Regression",
+    "basis": "training cross-validation",
+    "high_risk_threshold": 0.36999999999999994,
+    "threshold_method": "training out-of-fold F2, precision floor 0.25"
+  },
+  "evaluation": {
+    "trained_at": "2026-12-29T17:46:36.002878+00:00",
+    "train_count": 480,
+    "test_count": 120,
+    "data": "synthetic",
+    "split": "stratified student holdout; not a temporal validation"
   }
 }

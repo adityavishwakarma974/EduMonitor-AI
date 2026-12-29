@@ -1,191 +1,59 @@
-# 🎓 StudentGuard AI
-### AI-Powered Student Performance Prediction & Early Warning System
+# EduMonitor AI
 
-<p align="center">
-  An intelligent academic analytics platform that predicts student performance, identifies academic risks, and provides personalized improvement recommendations.
-</p>
+AI-Based Student Performance Prediction and Monitoring System
 
-<p align="center">
-  <a href="https://studentguard1.streamlit.app/">
-    🚀 Live Demo
-  </a>
-  |
-  <a href="https://github.com/adityavishwakarma974/STUDENTGUARD-AI">
-    💻 GitHub Repository
-  </a>
-</p>
+A teacher-facing B.Tech project using Streamlit, scikit-learn, SHAP and SQLite. The included records are synthetic and intended for demonstration.
 
----
+## Run locally on Windows
 
-## 🌟 Overview
+Open PowerShell in this project folder. Run each command separately.
 
-**StudentGuard AI** is an AI-powered student performance prediction and early warning system designed to help educational institutions monitor academic progress and identify students who may be at risk.
-
-The platform uses Machine Learning, Explainable AI (SHAP), and interactive dashboards to analyze academic records, predict final marks, detect performance risks, and generate personalized recommendations.
-
-It aims to support teachers and institutions in making data-driven academic decisions.
-
-## 🚀 Live Application
-
-Experience the project here:
-
--- https://studentguard1.streamlit.app/ --
-
-## ✨ Key Features
-
-- 📊 **Interactive Dashboard:** Monitor overall academic performance and student statistics.
-- 🤖 **AI-Based Prediction:** Predict students' final academic marks using machine learning.
-- ⚠️ **Early Risk Detection:** Identify students with Low, Medium, and High academic risk.
-- 🔍 **Explainable AI:** Understand prediction factors using SHAP explanations.
-- 👨‍🎓 **Student Profiles:** View individual attendance, internal marks, and academic progress.
-- 💡 **Personalized Recommendations:** Generate suggestions to improve student performance.
-- 📈 **Academic Analytics:** Analyze attendance, assessments, and performance trends.
-- 🎯 **What-If Simulator:** Explore hypothetical attendance scenarios and their predicted impact.
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| Streamlit | Interactive web application |
-| Pandas | Data processing and analysis |
-| NumPy | Numerical computations |
-| Scikit-learn | Machine Learning |
-| SHAP | Explainable AI |
-| Plotly | Interactive visualizations |
-| SQLite | Database management |
-| Joblib | Model persistence |
-
-## 📂 Project Structure
-
-```text
-STUDENTGUARD-AI/
-│
-├── app.py
-├── pipeline.py
-├── run.py
-├── requirements.txt
-├── requirements-web.txt
-│
-├── data/
-├── preprocessing/
-├── database/
-├── machine_learning/
-├── models/
-├── explainability/
-├── recommendation/
-├── analytics/
-├── powerbi/
-├── reports/
-├── documentation/
-│
-├── tests/
-├── README.md
-└── LICENSE
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-## ⚙️ Installation & Setup
+The included database and trained model allow a quick start. If you need to regenerate the synthetic demonstration from scratch in a separate project copy, run:
 
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/adityavishwakarma974/STUDENTGUARD-AI.git
+```powershell
+.\.venv\Scripts\python.exe run.py all
 ```
 
-### 2. Navigate to Project Directory
+This retrains models and computes SHAP explanations and can take several minutes. Keep a copy of any teacher records before regenerating data. Training alone can be run with `python run.py train`, followed by `python run.py predict` to refresh stored predictions.
 
-```bash
-cd STUDENTGUARD-AI
+## Teacher workflow
+
+1. **Overview** shows class filters and academic indicators.
+2. **Student profile** shows existing assessments and attendance. Record a dated follow-up to score the student again and save a prediction snapshot.
+3. **Risk insights** shows model estimates and SHAP contributions relative to a reference sample.
+4. **Improvement plans** suggests actions and lets a teacher save targets, review dates and outcomes.
+5. **What-if simulator** compares hypothetical inputs with the current prediction without saving changes.
+6. **Early warnings** shows automatically generated in-app alerts. Review or resolve each alert.
+7. **Model evaluation** displays validation results and held-out metrics, including confusion matrices.
+
+## ML methodology
+
+The pipeline predicts final marks with regression and categorizes risk using final-mark bands below 50, 50 to below 70, and 70 or higher. Inputs are academic indicators available before the final exam. Models are compared with three-fold cross-validation on the training partition. The selected classifier's high-risk threshold is tuned on out-of-fold training predictions using F2 with a target precision floor of 0.25. The held-out set is used for reporting. The model comparison and threshold selection share the training partition, so a larger independent validation study is needed.
+
+See `reports/model_metrics.json` and `documentation/results.md` for the latest measured results. Risk probabilities are model estimates and have not been independently calibrated. The test set is small and synthetic. It cannot establish real-world accuracy or performance across semesters. SHAP contributions and what-if estimates describe the model and do not establish causal effects.
+
+## Tests
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-### 3. Create a Virtual Environment
+## Streamlit Community Cloud
 
-```bash
-python -m venv .venv
-```
+Push the project contents so that `app.py`, `requirements.txt`, `database/`, `models/`, and the supporting Python packages and data are at the repository root. In Streamlit Community Cloud choose `app.py` as the entry point. Use a Python version compatible with the pinned dependencies and the saved model. SQLite writes on hosted ephemeral storage may be lost on restart. Use a persistent database for durable online teacher records. Keep the public demo synthetic.
 
-### 4. Install Dependencies
+## Project resources
 
-```bash
-pip install -r requirements.txt
-```
-
-### 5. Generate Data and Train the Model
-
-```bash
-python run.py all
-```
-
-### 6. Run the Streamlit Application
-
-```bash
-streamlit run app.py
-```
-
-Open the local URL displayed in your terminal to access the dashboard.
-
-## 📊 Dashboard Modules
-
-1. **Overview:** Displays academic performance KPIs, risk distribution, and students requiring attention.
-2. **Student Profile:** Shows individual academic performance, attendance, and assessment history.
-3. **Risk Insights:** Explains AI predictions and important factors affecting student risk.
-4. **Improvement Plans:** Displays personalized recommendations and intervention history.
-5. **What-If Simulator:** Simulates hypothetical academic scenarios.
-
-## 🧠 Machine Learning & Explainable AI
-
-StudentGuard AI uses machine learning models to estimate final academic marks and identify potential academic risks.
-
-SHAP (SHapley Additive exPlanations) helps explain how different academic factors influence model predictions.
-
-The system uses factors such as:
-
-- Attendance percentage
-- Internal assessment marks
-- Assignment performance
-- Practical marks
-- Historical academic performance
-
-## 🎯 Project Objectives
-
-- Identify academically at-risk students at an early stage.
-- Improve academic monitoring and decision-making.
-- Support data-driven educational planning.
-- Provide explainable AI-based academic insights.
-- Recommend targeted academic improvement activities.
-
-## ⚠️ Important Limitations
-
-- This project is an academic demonstration using synthetic student data.
-- Predictions are estimates and should not be treated as guaranteed outcomes.
-- Model explanations show associations, not causation.
-- Predictions require human review, especially for high-risk classifications.
-- Authentication and role-based access controls have not been implemented or verified.
-- The application should not be used with real student records without appropriate security, privacy, and institutional review.
-
-## 🔮 Future Enhancements
-
-- Student and teacher authentication.
-- Real-time academic data integration.
-- Advanced machine learning models.
-- Automated notifications for at-risk students.
-- Improved Power BI integration.
-- Secure institutional deployment.
-
-## 👨‍💻 Author
-
-**Aditya Vishwakarma**
-
-GitHub: https://github.com/adityavishwakarma974
-
-## 📜 License
-
-This project is licensed under the MIT License.
-
----
-
-<p align="center">
-  ⭐ If you find this project useful, consider giving it a star on GitHub!
-</p>
-
-**StudentGuard AI – Predict Early. Support Better. Improve Together.**
+- `machine_learning/` — model training, evaluation and risk decisions
+- `monitoring/` — dated follow-ups, alerts and teacher plans
+- `explainability/` — SHAP explanations
+- `recommendation/` — transparent academic action rules
+- `database/` — SQLite schema, storage and demonstration database
+- `powerbi/` — existing Power BI exports and supporting resources
+- `documentation/` — existing project documentation and evaluation results

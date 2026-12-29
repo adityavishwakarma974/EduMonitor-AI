@@ -1,26 +1,26 @@
-# Measured results
+# EduMonitor AI model evaluation
 
-Evaluation uses the 120-student held-out synthetic sample.
+Synthetic data only. The test set is a stratified student holdout, not a temporal validation.
 
-## Regression
+Selected regression: Linear Regression
+Selected classifier: Weighted Logistic Regression
+High-risk threshold: 0.37
 
-| Model | CV MAE | Test MAE | Test RMSE | Test R² |
+## Held-out marks prediction
+
+MAE: 5.60
+RMSE: 7.14
+R²: 0.636
+Previous-semester baseline MAE: 9.27
+
+## Held-out risk classification
+
+| Decision | Accuracy | Macro F1 | High precision | High recall |
 |---|---:|---:|---:|---:|
-| Linear Regression | 5.93 | 5.60 | 7.14 | 0.636 |
-| Random Forest | 6.30 | 6.09 | 7.84 | 0.562 |
-| Gradient Boosting | 6.27 | 5.78 | 7.54 | 0.595 |
+| Default | 0.717 | 0.631 | 0.444 | 0.400 |
+| Threshold | 0.758 | 0.753 | 0.643 | 0.900 |
 
-## Classification
-
-| Model | CV macro F1 | Accuracy | Macro precision | Macro recall | Macro F1 | High recall |
-|---|---:|---:|---:|---:|---:|---:|
-| Logistic Regression | 0.677 | 0.725 | 0.652 | 0.553 | 0.557 | 0.100 |
-| Decision Tree | 0.560 | 0.667 | 0.446 | 0.483 | 0.464 | 0.000 |
-| Random Forest | 0.632 | 0.725 | 0.485 | 0.527 | 0.504 | 0.000 |
-| Gradient Boosting | 0.609 | 0.717 | 0.645 | 0.546 | 0.551 | 0.100 |
-
-## Selection
-
-Regression uses Linear Regression. Classification uses Logistic Regression. Selection follows training cross-validation.
-
-The high-risk recall is low. Overall accuracy alone can obscure missed students. Confusion matrices with label order are in reports/model_metrics.json. Results from synthetic data do not establish real-world performance.
+High-risk test support: 10.
+Threshold selected from training out-of-fold probabilities. Small sample results are uncertain.
+Full confusion matrices and probability metrics are in reports/model_metrics.json.
+Synthetic results do not establish real-world reliability.
