@@ -99,6 +99,9 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+st.markdown("<style>" + (ROOT / "styles" / "dashboard.css").read_text(encoding="utf-8") +
+            "</style>", unsafe_allow_html=True)
+
 ICONS = {
     "students": '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5"/>',
     "risk": '<path d="M12 3 22 20H2zM12 9v5M12 17h.01"/>',
@@ -121,7 +124,80 @@ def header(title, subtitle):
 def section(title):
     st.markdown(f'<div class="sg-section">{escape(title)}</div>', unsafe_allow_html=True)
 
-def card(label, value, kind="default", note=""):
+def sparkline(values, accent):
+    if values is None or len(values) < 2:
+        return ""
+    low, high = min(values), max(values)
+    spread = high - low
+    points = [(2 + 60 * i / (len(values) - 1),
+               12 if spread == 0 else 21 - 18 * (v - low) / spread)
+              for i, v in enumerate(values)]
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+    return (f'<svg class="sg-spark" viewBox="0 0 64 25" aria-hidden="true">'
+            f'<polyline points="{line}" fill="none" stroke="{accent}" stroke-width="2" '
+            'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+def overview_hero(view):
+    total = len(view)
+    counts = [int((view.Risk == label).sum()) for label in ("Low", "Medium", "High")]
+    colors = [RISK_COLORS[label] for label in ("Low", "Medium", "High")]
+    circumference = 238.76
+    offset = 0
+    arcs = []
+    for count, color in zip(counts, colors):
+        length = circumference * count / total
+        if count:
+            arcs.append(f'<circle cx="48" cy="48" r="38" fill="none" stroke="{color}" '
+                        f'stroke-width="8" stroke-dasharray="{length:.2f} {circumference-length:.2f}" '
+                        f'stroke-dashoffset="{-offset:.2f}" transform="rotate(-90 48 48)"/>')
+        offset += length
+    legend = "".join(f'<span><i style="background:{color}"></i>{label}<b>{count}</b></span>'
+                     for label, count, color in zip(("Low", "Medium", "High"), counts, colors))
+    high_share = counts[2] / total
+    st.markdown(
+        '<div class="sg-overview"><div class="sg-overview-copy">'
+        '<div class="sg-overview-tag">Faculty workspace</div>'
+        '<h1>Dashboard overview</h1>'
+        '<p>Academic performance, risk signals and students awaiting attention.</p>'
+        '</div><div class="sg-overview-visual">'
+        '<svg class="sg-ring" viewBox="0 0 96 96" role="img" aria-label="Risk distribution">'
+        '<circle cx="48" cy="48" r="38" fill="none" stroke="#303846" stroke-width="8"/>'
+        + "".join(arcs) +
+        f'<text x="48" y="47" text-anchor="middle" class="sg-ring-text">{high_share:.0%}</text>'
+        '<text x="48" y="59" text-anchor="middle" class="sg-ring-sub">HIGH RISK</text></svg>'
+        f'<div class="sg-ring-legend">{legend}</div></div></div>', unsafe_allow_html=True)
+
+
+def attention_queue(view):
+    priority = view[view.Risk != "Low"].sort_values("High_Risk_Probability", ascending=False).head(5)
+    if priority.empty:
+        st.info("No students currently match the review criteria.")
+        return
+    colors = {"High": ("#ff8294","#422833","#73414d"),
+              "Medium": ("#f5bd5b","#3b3225","#6c5431"),
+              "Low": ("#49d6ad","#203a34","#346457")}
+    rows = []
+    for r in priority.itertuples():
+        color, bg, border = colors.get(r.Risk, colors["Low"])
+        name = str(r.Student_Name)
+        initials = "".join(part[0] for part in name.split()[:2]).upper()
+        probability = min(1, max(0, float(r.High_Risk_Probability)))
+        rows.append(
+            f'<div class="sg-queue-row" style="--badge-color:{color};--badge-bg:{bg};--badge-border:{border}">'
+            '<div class="sg-queue-person">'
+            f'<div class="sg-queue-avatar">{escape(initials)}</div><div>'
+            f'<div class="sg-queue-name">{escape(name)}</div>'
+            f'<div class="sg-queue-meta">{escape(str(r.Student_ID))} · {escape(str(r.Department))}</div>'
+            '</div></div>'
+            f'<span class="sg-badge">{escape(str(r.Risk))} risk</span>'
+            '<div class="sg-prob"><div class="sg-prob-track">'
+            f'<div class="sg-prob-fill" style="width:{probability:.1%}"></div></div>'
+            f'<span>{probability:.0%}</span></div></div>')
+    st.markdown('<div class="sg-queue">' + "".join(rows) + '</div>', unsafe_allow_html=True)
+
+
+def card(label, value, kind="default", note="", series=None):
     accent, tint = STYLES.get(kind, STYLES["default"])
     icon = ICONS.get(kind, ICONS["default"])
     st.markdown(
@@ -129,7 +205,7 @@ def card(label, value, kind="default", note=""):
         f'<div class="sg-card-top"><span class="sg-card-label">{escape(str(label))}</span>'
         f'<span class="sg-icon"><svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></span></div>'
         f'<div class="sg-card-value">{escape(str(value))}</div>'
-        f'<div class="sg-card-note">{escape(note)}</div></div>', unsafe_allow_html=True)
+        f'<div class="sg-card-note">{escape(note)}</div>{sparkline(series, accent)}</div>', unsafe_allow_html=True)
 
 def card_row(items):
     for col, item in zip(st.columns(len(items)), items):
@@ -192,7 +268,6 @@ st.sidebar.divider()
 st.sidebar.caption("University demo · Synthetic data")
 
 if page == "Overview":
-    header("Dashboard overview", "A clear view of academic performance and early warning indicators.")
     with st.sidebar:
         st.subheader("Filters")
         dept = st.selectbox("Department", ["All"] + sorted(summary.Department.unique().tolist()))
@@ -205,11 +280,16 @@ if page == "Overview":
     if view.empty:
         st.info("No students match these filters.")
         st.stop()
+    overview_hero(view)
+    department_counts = view.groupby("Department").size().astype(float).tolist()
+    department_risk = view.assign(High=(view.Risk == "High").astype(int)).groupby("Department").High.sum().astype(float).tolist()
+    department_marks = view.groupby("Department").Predicted_Marks.mean().tolist()
+    monthly = data["Attendance"][data["Attendance"].Student_ID.isin(view.Student_ID)].groupby("Month").Attendance_Percentage.mean().tolist()
     card_row([
-        ("Students", f"{len(view):,}", "students", "In current selection"),
-        ("High risk", int((view.Risk == "High").sum()), "risk", "Flagged for review"),
-        ("Avg attendance", f"{view.Attendance_Percentage.mean():.1f}%", "attendance", "Across selected students"),
-        ("Predicted marks", f"{view.Predicted_Marks.mean():.1f}/100", "marks", "Mean model estimate"),
+        ("Students", f"{len(view):,}", "students", "By department", department_counts),
+        ("High risk", int((view.Risk == "High").sum()), "risk", "By department", department_risk),
+        ("Avg attendance", f"{view.Attendance_Percentage.mean():.1f}%", "attendance", "Monthly trend", monthly),
+        ("Predicted marks", f"{view.Predicted_Marks.mean():.1f}/100", "marks", "By department", department_marks),
     ])
     section("Performance overview")
     left, right = st.columns(2)
@@ -221,9 +301,12 @@ if page == "Overview":
                                 color="Risk", color_discrete_map=RISK_COLORS,
                                 title="Attendance and predicted marks", hover_data=["Student_ID"]), width="stretch")
     section("Students requiring attention")
-    st.dataframe(view[view.Risk != "Low"].sort_values("High_Risk_Probability", ascending=False)
-                 [["Student_ID","Student_Name","Department","Risk","Predicted_Marks","High_Risk_Probability"]],
-                 width="stretch", hide_index=True)
+    st.caption("Top review candidates · bars show estimated high-risk probability")
+    attention_queue(view)
+    with st.expander("View full student list"):
+        st.dataframe(view[view.Risk != "Low"].sort_values("High_Risk_Probability", ascending=False)
+                     [["Student_ID","Student_Name","Department","Risk","Predicted_Marks","High_Risk_Probability"]],
+                     width="stretch", hide_index=True)
     st.caption("Open Early warnings to review and resolve alerts.")
 elif page == "Early warnings":
     header("Early warnings", "Review academic signals and record follow-up decisions.")
