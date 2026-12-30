@@ -3,6 +3,7 @@ from html import escape
 from pathlib import Path
 from datetime import date, timedelta
 import json
+import calendar
 import sqlite3
 
 import joblib
@@ -330,13 +331,21 @@ else:
         a = data["Attendance"].query("Student_ID == @sid").sort_values("Month")
         m = data["Assessments"].query("Student_ID == @sid")
         section("Academic performance")
-        left, right = st.columns(2)
-        with left:
-            render_chart(px.line(a, x="Month", y="Attendance_Percentage", markers=True,
-                                 range_y=[0,100], title="Monthly attendance"), width="stretch")
-        with right:
-            render_chart(px.bar(m, x="Subject", y=["Internal_Marks","Assignment_Score","Practical_Marks"],
-                                range_y=[0,100], barmode="group", title="Subject assessments"), width="stretch")
+        # The synthetic dataset stores months as 1–4, mapped to Jan–Apr for display.
+        a = a.assign(Month_name=a.Month.map(lambda n: calendar.month_abbr[int(n)]))
+        attendance_fig = px.line(a, x="Month_name", y="Attendance_Percentage", markers=True,
+                                 range_y=[0,100], title="Monthly attendance",
+                                 labels={"Month_name": "Month", "Attendance_Percentage": "Attendance (%)"})
+        attendance_fig.update_xaxes(type="category", categoryorder="array", categoryarray=a.Month_name.tolist())
+        render_chart(attendance_fig, width="stretch")
+        assessment_fig = px.bar(m, x="Subject", y=["Internal_Marks","Assignment_Score","Practical_Marks"],
+                                range_y=[0,100], barmode="group", title="Subject assessments",
+                                color_discrete_map={"Internal_Marks":"#48a9ff", "Assignment_Score":"#f6b94b",
+                                                    "Practical_Marks":"#38d6a0"},
+                                labels={"variable":"Assessment", "value":"Marks"})
+        assessment_fig.for_each_trace(lambda t: t.update(name={"Internal_Marks":"Internal", "Assignment_Score":"Assignment",
+                                                                "Practical_Marks":"Practical"}.get(t.name,t.name)))
+        render_chart(assessment_fig, width="stretch")
         section("Assessment records")
         st.dataframe(m, width="stretch", hide_index=True)
         section("Progress tracking")
@@ -350,9 +359,28 @@ else:
                 points.append({"Date": obs.Observed_On, "Attendance": values["Attendance_Percentage"],
                                "Internal marks": values["Internal_Marks"], "Quiz": values["Quiz_Average"]})
             timeline = pd.DataFrame(points)
-            render_chart(px.line(timeline, x="Date", y=["Attendance","Internal marks","Quiz"],
-                                 markers=True, range_y=[0,100], title="Recorded follow-ups"), width="stretch")
+            timeline["Date"] = pd.to_datetime(timeline["Date"])
+            progress_fig = px.line(timeline, x="Date", y=["Attendance","Internal marks","Quiz"],
+                                   markers=True, range_y=[0,100], title="Recorded follow-ups")
+            progress_fig.update_xaxes(tickformat="%d %b %Y", hoverformat="%d %b %Y", type="date")
+            render_chart(progress_fig, width="stretch")
+            timeline["Date"] = timeline["Date"].dt.strftime("%d %b %Y")
             st.dataframe(timeline, hide_index=True, width="stretch")
+        section("Before vs After Improvement")
+        comparison = monitoring.improvement_comparison(sid)
+        if comparison is None:
+            st.info("Save a dated follow-up to compare attendance, risk and estimated marks with the original baseline.")
+        else:
+            c = comparison
+            st.caption(f"Original baseline compared with latest follow-up · {c['date']}")
+            st.dataframe(pd.DataFrame([
+                {"Metric":"Attendance", "Before":f"{c['before_attendance']:.1f}%",
+                 "After":f"{c['after_attendance']:.1f}%", "Change":f"{c['after_attendance']-c['before_attendance']:+.1f} pp"},
+                {"Metric":"Risk category", "Before":c['before_risk'], "After":c['after_risk'],
+                 "Change": "Unchanged" if c['before_risk'] == c['after_risk'] else "Changed"},
+                {"Metric":"Predicted marks", "Before":f"{c['before_marks']:.1f}",
+                 "After":f"{c['after_marks']:.1f}", "Change":f"{c['after_marks']-c['before_marks']:+.1f}"},
+            ]), hide_index=True, width="stretch")
         with st.form("record_followup"):
             st.subheader("Record academic follow-up")
             observed = st.date_input("Observation date", value=date.today(), max_value=date.today())
