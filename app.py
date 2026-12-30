@@ -60,34 +60,31 @@ def sparkline(values, accent):
 
 def overview_hero(view):
     total = len(view)
-    counts = [int((view.Risk == label).sum()) for label in ("Low", "Medium", "High")]
-    colors = [RISK_COLORS[label] for label in ("Low", "Medium", "High")]
-    circumference = 238.76
-    offset = 0
-    arcs = []
-    for count, color in zip(counts, colors):
-        length = circumference * count / total
-        if count:
-            arcs.append(f'<circle cx="48" cy="48" r="38" fill="none" stroke="{color}" '
-                        f'stroke-width="8" stroke-dasharray="{length:.2f} {circumference-length:.2f}" '
-                        f'stroke-dashoffset="{-offset:.2f}" transform="rotate(-90 48 48)"/>')
-        offset += length
-    legend = "".join(f'<span><i style="background:{color}"></i>{label}<b>{count}</b></span>'
-                     for label, count, color in zip(("Low", "Medium", "High"), counts, colors))
-    high_share = counts[2] / total
+    labels = ("Low", "Medium", "High")
+    counts = [int((view.Risk == label).sum()) for label in labels]
+    segments = "".join(
+        f'<span style="width:{count / total:.3%};background:{RISK_COLORS[label]}"></span>'
+        for label, count in zip(labels, counts) if count
+    )
+    legend = "".join(
+        f'<div class="sg-snapshot-item"><i style="background:{RISK_COLORS[label]}"></i>'
+        f'<span>{label}</span><b>{count}</b></div>'
+        for label, count in zip(labels, counts)
+    )
+    departments = int(view["Department"].nunique())
+    semesters = int(view["Semester"].nunique())
     st.markdown(
         '<div class="sg-overview"><div class="sg-overview-copy">'
-        '<div class="sg-overview-tag">Cohort monitoring</div>'
+        '<div class="sg-overview-tag">Faculty workspace</div>'
         '<h1>Dashboard overview</h1>'
-        '<p>Academic performance, risk signals and students awaiting attention.</p>'
-        '</div><div class="sg-overview-visual"><div class="sg-risk-panel-title">Risk distribution</div>'
-        '<div class="sg-risk-panel-body">'
-        '<svg class="sg-ring" viewBox="0 0 96 96" role="img" aria-label="Risk distribution">'
-        '<circle cx="48" cy="48" r="38" fill="none" stroke="#3d485a" stroke-width="8"/>'
-        + "".join(arcs) +
-        f'<text x="48" y="47" text-anchor="middle" class="sg-ring-text">{high_share:.0%}</text>'
-        '<text x="48" y="59" text-anchor="middle" class="sg-ring-sub">HIGH RISK</text></svg>'
-        f'<div class="sg-ring-legend">{legend}</div></div></div></div>', unsafe_allow_html=True)
+        '<p>Monitor academic performance and prioritize student follow-ups.</p>'
+        '<div class="sg-scope">'
+        f'<span><b>{departments}</b> departments</span><span><b>{semesters}</b> semesters</span>'
+        '<span>Current selection</span></div></div>'
+        '<div class="sg-snapshot"><div class="sg-risk-panel-title">Cohort risk profile</div>'
+        f'<div class="sg-snapshot-bar" role="img" aria-label="Risk distribution">{segments}</div>'
+        f'<div class="sg-snapshot-legend">{legend}</div></div></div>',
+        unsafe_allow_html=True)
 
 
 def attention_queue(view):
@@ -115,7 +112,10 @@ def attention_queue(view):
             '<div class="sg-prob"><div class="sg-prob-track">'
             f'<div class="sg-prob-fill" style="width:{probability:.1%}"></div></div>'
             f'<span>{probability:.0%}</span></div></div>')
-    st.markdown('<div class="sg-queue">' + "".join(rows) + '</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="sg-queue"><div class="sg-queue-head">'
+        '<span>Student</span><span>Risk level</span><span>High-risk probability</span></div>'
+        + "".join(rows) + '</div>', unsafe_allow_html=True)
 
 
 def card(label, value, kind="default", note="", series=None):
@@ -220,14 +220,22 @@ if page == "Overview":
         ("Predicted marks", f"{view.Predicted_Marks.mean():.1f}/100", "marks", "By department", department_marks),
     ])
     section("Performance overview")
-    left, right = st.columns(2)
+    left, right = st.columns([1.6, 1])
     with left:
-        render_chart(px.pie(view, names="Risk", hole=.62, color="Risk",
-                            color_discrete_map=RISK_COLORS, title="Risk distribution"), width="stretch")
+        scatter = px.scatter(view, x="Attendance_Percentage", y="Predicted_Marks",
+                             color="Risk", color_discrete_map=RISK_COLORS,
+                             title="Attendance and predicted marks", hover_data=["Student_ID"])
+        scatter.update_traces(marker=dict(size=8, opacity=.72, line=dict(width=.5, color="#191d25")))
+        render_chart(scatter, width="stretch")
     with right:
-        render_chart(px.scatter(view, x="Attendance_Percentage", y="Predicted_Marks",
-                                color="Risk", color_discrete_map=RISK_COLORS,
-                                title="Attendance and predicted marks", hover_data=["Student_ID"]), width="stretch")
+        distribution = px.pie(view, names="Risk", hole=.70, color="Risk",
+                              color_discrete_map=RISK_COLORS, title="Risk distribution")
+        distribution.update_traces(textinfo="percent", textfont_color="#10141c",
+                                   marker_line_color="#191d25", marker_line_width=2)
+        distribution.update_layout(legend=dict(orientation="h", x=.5, xanchor="center", y=-.12))
+        distribution.add_annotation(text=f"<b>{len(view):,}</b><br>Students", x=.5, y=.5,
+                                    showarrow=False, font=dict(color="#ffffff", size=15))
+        render_chart(distribution, width="stretch")
     section("Students requiring attention")
     st.caption("Top review candidates · bars show estimated high-risk probability")
     attention_queue(view)
