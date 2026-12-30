@@ -10,6 +10,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 from monitoring import service as monitoring
+from analytics.display_risk import (DISPLAY_RISK_COLORS, DISPLAY_RISK_ORDER,
+                                    SAFE_MARKS_THRESHOLD, display_risk)
 
 ROOT = Path(__file__).resolve().parent
 DB = ROOT / "database" / "studentguard.sqlite"
@@ -60,15 +62,16 @@ def sparkline(values, accent):
 
 def overview_hero(view):
     total = len(view)
-    labels = ("Low", "Medium", "High")
-    counts = [int((view.Risk == label).sum()) for label in labels]
+    labels = DISPLAY_RISK_ORDER
+    risk = display_risk(view)
+    counts = [int((risk == label).sum()) for label in labels]
     segments = "".join(
-        f'<span style="width:{count / total:.3%};background:{RISK_COLORS[label]}"></span>'
+        f'<span style="width:{count / total:.3%};background:{DISPLAY_RISK_COLORS[label]}"></span>'
         for label, count in zip(labels, counts) if count
     )
     legend = "".join(
-        f'<div class="sg-snapshot-item"><i style="background:{RISK_COLORS[label]}"></i>'
-        f'<span>{label}</span><b>{count}</b></div>'
+        f'<div class="sg-snapshot-item"><i style="background:{DISPLAY_RISK_COLORS[label]}"></i>'
+        f'<span>{label}</span><b>{count:,}</b></div>'
         for label, count in zip(labels, counts)
     )
     departments = int(view["Department"].nunique())
@@ -208,6 +211,8 @@ if page == "Overview":
         st.info("No students match these filters.")
         st.stop()
     overview_hero(view)
+    st.caption(f"Safe = model Low risk with estimated marks of {SAFE_MARKS_THRESHOLD:g} or above. "
+               "Other model Low-risk students are shown as Low. Risk estimates are not guarantees.")
     section("Key indicators")
     department_counts = view.groupby("Department").size().astype(float).tolist()
     department_risk = view.assign(High=(view.Risk == "High").astype(int)).groupby("Department").High.sum().astype(float).tolist()
@@ -217,19 +222,23 @@ if page == "Overview":
         ("Students", f"{len(view):,}", "students", "By department", department_counts),
         ("High risk", int((view.Risk == "High").sum()), "risk", "By department", department_risk),
         ("Avg attendance", f"{view.Attendance_Percentage.mean():.1f}%", "attendance", "Monthly trend", monthly),
-        ("Predicted marks", f"{view.Predicted_Marks.mean():.1f}/100", "marks", "By department", department_marks),
+        ("Average marks", f"{view.Predicted_Marks.mean():.1f}/100", "marks", "Mean model estimate", department_marks),
     ])
     section("Performance overview")
     left, right = st.columns([1.6, 1])
     with left:
-        scatter = px.scatter(view, x="Attendance_Percentage", y="Predicted_Marks",
-                             color="Risk", color_discrete_map=RISK_COLORS,
+        chart_view = view.assign(Risk_display=display_risk(view))
+        scatter = px.scatter(chart_view, x="Attendance_Percentage", y="Predicted_Marks",
+                             color="Risk_display", color_discrete_map=DISPLAY_RISK_COLORS,
+                             category_orders={"Risk_display": list(DISPLAY_RISK_ORDER)},
+                             labels={"Risk_display": "Risk group"},
                              title="Attendance and predicted marks", hover_data=["Student_ID"])
         scatter.update_traces(marker=dict(size=8, opacity=.72, line=dict(width=.5, color="#191d25")))
         render_chart(scatter, width="stretch")
     with right:
-        distribution = px.pie(view, names="Risk", hole=.70, color="Risk",
-                              color_discrete_map=RISK_COLORS, title="Risk distribution")
+        distribution = px.pie(chart_view, names="Risk_display", hole=.70, color="Risk_display",
+                              color_discrete_map=DISPLAY_RISK_COLORS,
+                              category_orders={"Risk_display": list(DISPLAY_RISK_ORDER)}, title="Risk distribution")
         distribution.update_traces(textinfo="percent", textfont_color="#10141c",
                                    marker_line_color="#191d25", marker_line_width=2)
         distribution.update_layout(legend=dict(orientation="h", x=.5, xanchor="center", y=-.12))

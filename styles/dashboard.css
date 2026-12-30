@@ -359,3 +359,10 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
   .sg-overview { padding:18px; }
   .sg-snapshot { flex:1 1 100%; min-width:0; }
 }
+
+/* Four mutually exclusive risk groups */
+.sg-snapshot { flex:0 1 350px; }
+.sg-snapshot-legend { grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media (max-width:600px) {
+  .sg-snapshot-legend { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
