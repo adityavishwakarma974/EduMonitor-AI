@@ -90,6 +90,30 @@ def update_alert(alert_id, status, path=DB):
             WHERE Alert_ID=? AND Status IN ('New','Reviewed')""", (status,now(),alert_id))
 
 
+def improvement_comparison(sid, path=DB):
+    """Compare the original prediction with the latest dated follow-up, when available."""
+    initialize(path)
+    with connection(path) as con:
+        observations = con.execute("""SELECT Observed_On, Features_JSON, Prediction_ID
+            FROM Monitoring_Observations WHERE Student_ID=? ORDER BY Observed_On""", (sid,)).fetchall()
+        if not observations:
+            return None
+        before = con.execute("""SELECT Predicted_Marks, Risk FROM Predictions
+            WHERE Student_ID=? AND Prediction_ID < ? ORDER BY Prediction_ID DESC LIMIT 1""",
+            (sid, observations[0]['Prediction_ID'])).fetchone()
+        after = con.execute("SELECT Predicted_Marks, Risk FROM Predictions WHERE Prediction_ID=?",
+                            (observations[-1]['Prediction_ID'],)).fetchone()
+        original = con.execute("SELECT AVG(Attendance_Percentage) FROM Attendance WHERE Student_ID=?",
+                               (sid,)).fetchone()[0]
+        if before is None or after is None or original is None:
+            return None
+        latest = json.loads(observations[-1]['Features_JSON'])
+        return {"before_attendance": original, "after_attendance": latest['Attendance_Percentage'],
+                "before_marks": before['Predicted_Marks'], "after_marks": after['Predicted_Marks'],
+                "before_risk": before['Risk'], "after_risk": after['Risk'],
+                "date": observations[-1]['Observed_On']}
+
+
 def add_plan(sid, action, target, start, review, before, path=DB):
     initialize(path)
     if not action.strip() or not target.strip() or review < start:
