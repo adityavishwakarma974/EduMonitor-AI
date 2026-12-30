@@ -35,6 +35,8 @@ STYLES = {
     "students": ("#b8c9ed", "#303746"), "risk": ("#ff7085", "#462832"),
     "attendance": ("#cad4e4", "#303540"), "marks": ("#a99dc6", "#363141"),
     "default": ("#cad4e4", "#303540"),
+    "safe": ("#52d9bd", "#203a34"), "low": ("#72b9ff", "#24384e"),
+    "medium": ("#f5b84b", "#3b3225"),
 }
 
 def header(title, subtitle):
@@ -213,6 +215,14 @@ if page == "Overview":
     overview_hero(view)
     st.caption(f"Safe = model Low risk with estimated marks of {SAFE_MARKS_THRESHOLD:g} or above. "
                "Other model Low-risk students are shown as Low. Risk estimates are not guarantees.")
+    section("Student risk counts")
+    risk_groups = display_risk(view)
+    card_row([
+        ("Safe students", f"{int((risk_groups == 'Safe').sum()):,}", "safe", "Safe group"),
+        ("Low risk", f"{int((risk_groups == 'Low').sum()):,}", "low", "Low-risk group"),
+        ("Medium risk", f"{int((risk_groups == 'Medium').sum()):,}", "medium", "Medium-risk group"),
+        ("High risk", f"{int((risk_groups == 'High').sum()):,}", "risk", "High-risk group"),
+    ])
     section("Key indicators")
     department_counts = view.groupby("Department").size().astype(float).tolist()
     department_risk = view.assign(High=(view.Risk == "High").astype(int)).groupby("Department").High.sum().astype(float).tolist()
@@ -314,7 +324,7 @@ else:
         card_row([
             ("Attendance", f"{student.Attendance_Percentage:.1f}%", "attendance", "Current average"),
             ("Internal marks", f"{student.Internal_Marks:.1f}", "marks", "Out of 100"),
-            ("Predicted marks", f"{student.Predicted_Marks:.1f}", "marks", "Model estimate"),
+            ("Average marks", f"{student.Predicted_Marks:.1f}", "marks", "Model estimate"),
             ("Risk", student.Risk, "risk" if student.Risk == "High" else "default", "Predicted category"),
         ])
         a = data["Attendance"].query("Student_ID == @sid").sort_values("Month")
@@ -360,7 +370,7 @@ else:
     elif page == "Risk insights":
         header("AI risk insights", "Explore the model factors behind this synthetic student's prediction.")
         card_row([("High-risk probability", f"{student.High_Risk_Probability:.1%}", "risk", "Model estimate"),
-                  ("Predicted marks", f"{student.Predicted_Marks:.1f}", "marks", "Out of 100"),
+                  ("Average marks", f"{student.Predicted_Marks:.1f}", "marks", "Model estimate · out of 100"),
                   ("Risk category", student.Risk, "default", "Predicted category")])
         section("Prediction explanations")
         e = data["Explanations"].query("Prediction_ID == @pid").copy().sort_values("High_Risk_Impact")
